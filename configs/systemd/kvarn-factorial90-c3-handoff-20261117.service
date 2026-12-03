@@ -1,0 +1,20 @@
+[Unit]
+Description=Adopt C3 study queue wrapper at the current worker boundary
+After=kvarn-factorial90-20261110.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/wanglin/kvarn-profile-20261019
+ExecStart=/home/wanglin/kvarn-profile-20261019/.venv/bin/python /home/wanglin/kvarn-profile-20261019/experiments/c3_stability_20261117/operations/handoff_at_boundary.py
+ExecStopPost=/home/wanglin/kvarn-profile-20261019/.venv/bin/python /home/wanglin/kvarn-profile-20261019/experiments/c3_stability_20261117/operations/handoff_at_boundary.py --resume-on-stop
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=infinity
+TimeoutStopSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,50 @@
+{
+  "status": "applied",
+  "timestamp": "2026-11-19T17:44:21+0800",
+  "trigger": {
+    "row": {
+      "run_id": "E0_B1_R2_C3_budget3_S0",
+      "phase": "primary",
+      "policy": "dynamic",
+      "encoding": "E0",
+      "basis": "B1",
+      "reconstruction": "R2",
+      "controller": "C3",
+      "K_payload_cap": "3",
+      "V_payload_cap": "3",
+      "cases": "90",
+      "cases_sha256": "f6a4c48930c3c9d4dd1636a0d47116f4ed87600638175d8197f6ffc01110fa11",
+      "state": "planned_not_launched"
+    },
+    "case_id": "HumanEval/1",
+    "index": 0,
+    "record": "failures/E0_B1_R2_C3_budget3_S0/000000.json",
+    "record_sha256": "c7a81f3ba473e8bf6876ca73a98ea55f876e199206fedfd47fbee4f05b3f5027",
+    "baseline": "results/fp16/000000.json",
+    "baseline_sha256": "66d555931a8d46a60e81e238ea118944641be5a45377b8b548da2c14ba876cf0",
+    "generated_tokens": 0,
+    "native_context_length": 40960,
+    "paired_cases": 10,
+    "context_limit_cases": 1,
+    "context_limit_rate": 0.1,
+    "actual_context_limit_cases": 0,
+    "timeout_cases": 1,
+    "screen_equivalent_cases": 1,
+    "threshold": 0.1,
+    "minimum_cases": 10
+  },
+  "reason": "User-authorized early screening: 1/10 paired requests of E0_B1_R2_C3_budget3_S0 (10.0%) reached the context limit or timed out at 7200 seconds (0 real caps, 1 timeouts); threshold is 10% after 10 cases. Latest: HumanEval/1; paired FP16 finished EOS. Prune only this configuration; preserve evidence.",
+  "exclusion_scope": "single_configuration",
+  "excluded_run_ids": [
+    "E0_B1_R2_C3_budget3_S0"
+  ],
+  "preserved_completed_cases": {
+    "E0_B1_R2_C3_budget3_S0": 9
+  },
+  "active_primary_configurations": 92,
+  "active_extension_configurations": 95,
+  "scientific_parameters_changed": false,
+  "execution_deadline_policy": "operations/timeout_policy.json",
+  "policy_sha256": "263ec7de4ea4a655c5fe1a56c6b991dec8f3d3c3acd691b5c3f017e6775d4ef7",
+  "guard_source_sha256": "cca09ecc6c1b97c2f0029a06a20771e99f6228e7d00de80939638c697626353e"
+}

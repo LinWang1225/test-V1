@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "authorized_by": "user",
+  "authorization": "如果要做一个证明实验 请把它加在目前实验队列的合适位置",
+  "identity": "E0_B0_R3",
+  "budget": 3,
+  "panel": "All 30 frozen HumanEval cases, original order, inputs and per-case seeds",
+  "retrospective_cases": "First nine cases already observed under original C3; report separately from the other 21",
+  "arms": {
+    "raw": "Original C3, reuse nine verified existing generations; continue until screening or panel end",
+    "ess_k": "Only K: J_stable = alpha*J + (1-alpha)*D; V stays original C3",
+    "ess_kv": "Both K and V use per-head/channel reliability shrinkage",
+    "constant_kv": "Both sides use one alpha per layer/side equal to the corresponding mean adaptive alpha; controls for moving toward C1",
+    "C1_reference": "Reuse existing matched C1 task outputs; no new generation"
+  },
+  "reliability": "Request-level ESS from total Jacobian weight of each of the 60 calibration requests, including four capture events; no test answers or test errors",
+  "tau_requests": 10,
+  "alpha": "ESS_requests / (ESS_requests + 10), fixed before any intervention task output; no task-based tuning",
+  "unchanged": ["codebooks", "basis", "R3 statistics", "integer allocator", "K/V separate budget", "FP16 prefill", "model", "thinking", "sampling", "seeds", "40960 context boundary"],
+  "screening": {"minimum_paired_cases": 10, "paired_cap_rate": 0.1, "scope": "single study arm", "preserve_results": true, "screened_is_complete": false},
+  "offline_endpoint": "Sensitivity of bit allocation to removal of a dominant calibration request, keeping codebook and MSE anchor fixed",
+  "task_endpoints": ["paired context caps", "HumanEval official pass@1", "thinking completion", "tail repetition", "output tokens"],
+  "interpretation": "Support for the mechanism requires lower deletion sensitivity and better paired stability than raw C3; ESS-specific advantage requires beating the matched constant-mixing control. No guaranteed positive finding or full-benchmark claim.",
+  "maximum_new_generations": 91,
+  "queue_anchor": "E0_B1_R2_C1_budget3_S0",
+  "queue_position": "After anchor configuration has finished and scored, or has been explicitly screened out; before the next primary configuration",
+  "identity_and_storage": "Separate manifest, source/asset hashes, outputs, scores and report; original frozen primary files and exclusion list remain authoritative"
+}

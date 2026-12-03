@@ -1,0 +1,17 @@
+[Unit]
+Description=User-authorized full4 context-limit screening for the 90-case factorial queue
+
+[Service]
+Type=simple
+WorkingDirectory=/home/wanglin/kvarn-profile-20261019
+ExecStart=/usr/bin/python3 /home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/operations/context_limit_guard.py
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=20
+TimeoutStopSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

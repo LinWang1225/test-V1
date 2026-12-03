@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "original_readiness_fingerprint": "33b85d7583e2c1cc2335eba8cceda1924d048774c4707358cd613fc052e62d5f",
+  "original_method_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197",
+  "protocol": {
+    "schema_version": 1,
+    "authorized_by": "user",
+    "authorization": "如果要做一个证明实验 请把它加在目前实验队列的合适位置",
+    "identity": "E0_B0_R3",
+    "budget": 3,
+    "panel": "All 30 frozen HumanEval cases, original order, inputs and per-case seeds",
+    "retrospective_cases": "First nine cases already observed under original C3; report separately from the other 21",
+    "arms": {
+      "raw": "Original C3, reuse nine verified existing generations; continue until screening or panel end",
+      "ess_k": "Only K: J_stable = alpha*J + (1-alpha)*D; V stays original C3",
+      "ess_kv": "Both K and V use per-head/channel reliability shrinkage",
+      "constant_kv": "Both sides use one alpha per layer/side equal to the corresponding mean adaptive alpha; controls for moving toward C1",
+      "C1_reference": "Reuse existing matched C1 task outputs; no new generation"
+    },
+    "reliability": "Request-level ESS from total Jacobian weight of each of the 60 calibration requests, including four capture events; no test answers or test errors",
+    "tau_requests": 10,
+    "alpha": "ESS_requests / (ESS_requests + 10), fixed before any intervention task output; no task-based tuning",
+    "unchanged": [
+      "codebooks",
+      "basis",
+      "R3 statistics",
+      "integer allocator",
+      "K/V separate budget",
+      "FP16 prefill",
+      "model",
+      "thinking",
+      "sampling",
+      "seeds",
+      "40960 context boundary"
+    ],
+    "screening": {
+      "minimum_paired_cases": 10,
+      "paired_cap_rate": 0.1,
+      "scope": "single study arm",
+      "preserve_results": true,
+      "screened_is_complete": false
+    },
+    "offline_endpoint": "Sensitivity of bit allocation to removal of a dominant calibration request, keeping codebook and MSE anchor fixed",
+    "task_endpoints": [
+      "paired context caps",
+      "HumanEval official pass@1",
+      "thinking completion",
+      "tail repetition",
+      "output tokens"
+    ],
+    "interpretation": "Support for the mechanism requires lower deletion sensitivity and better paired stability than raw C3; ESS-specific advantage requires beating the matched constant-mixing control. No guaranteed positive finding or full-benchmark claim.",
+    "maximum_new_generations": 91,
+    "queue_anchor": "E0_B1_R2_C1_budget3_S0",
+    "queue_position": "After anchor configuration has finished and scored, or has been explicitly screened out; before the next primary configuration",
+    "identity_and_storage": "Separate manifest, source/asset hashes, outputs, scores and report; original frozen primary files and exclusion list remain authoritative"
+  },
+  "files": {
+    "assets/layer00.npz": "5c1d0bcf682fe8018208d607061a5599b5c970c2ada4182a3b4b1a483bd37055",
+    "assets/layer01.npz": "88121f9b5fb5ab0c15da051eaf4caef698bff8dd50976ada28e4fc09def15692",
+    "assets/layer02.npz": "bdcf5cb762fc2629a7c357c47bc903a30dc52b1e077c0853ba5567ebab756a8a",
+    "assets/layer03.npz": "a167ef6c01d87050ca297c60a4386ed959d82805a73bbfee88d52921608a17a8",
+    "assets/layer04.npz": "f070c4d1feba34101296acc8e2d99f0ed1153344376e5815a675d0ba3a26a806",
+    "assets/layer05.npz": "4a5a44aff44f413fc8bd725aaa9203e9b53f2a5604a25867d913524ddd8545c9",
+    "assets/layer06.npz": "bdf21e0442d2f1a991a43f74e1bf1d2be8db8a9f10ea91fe8297d1874417d4a6",
+    "assets/layer07.npz": "87fae8340d1571dead0885cde603c1fc9ff00151cbb7052b229caa9b1d2e5726",
+    "assets/layer08.npz": "ac8ca3a014e6fa8657c828806d12a6db3a7165f7aa61b0dec7525f2403630011",
+    "assets/layer09.npz": "b847637ea58ab8c8776abbbcb301f37a3d3e53bf92d9de483ff0b547010bc541",
+    "assets/layer10.npz": "86448bab309342c3458b92dc15a9816447b87170dc1a37c876ce6129827b3748",
+    "assets/layer11.npz": "f286a00b0649655becb419f638830eb90aa754f67bcc74ee4e07fc9425b499c9",
+    "assets/layer12.npz": "66f24bd33bc6ffe43518b5045b4e3f2119d1618507714efe82f8a96bf06a41a6",
+    "assets/layer13.npz": "a467420be6fdac09c554302b0e164f32d68364311e38d47797c2ff55ce10f14e",
+    "assets/layer14.npz": "7e582e01f144a0fb6077ae4a759bcf36c51da4672a351148ddbbaed1bf5b8ef3",
+    "assets/layer15.npz": "fa4a6f87bc1b15fa23bab2dd7f8d13059333b17484ee5d817246c1a15802e075",
+    "assets/layer16.npz": "3c1363c551cc7dc3c2e7d78fde0343619f6e9e57844b181a14a3e2048dc1e599",
+    "assets/layer17.npz": "544dff28cb226b1df796de4106b23401dfcaada43b192a6b3e4ae64a9de3f5ac",
+    "assets/layer18.npz": "9dda83a235e6e6517ef94b91635d91bd8f7711b09cc63cd92fbe0492ac928c02",
+    "assets/layer19.npz": "d96a0091c71459964d64d5d5dede47bfab216c2916e56a1af01c88e311e91abc",
+    "assets/layer20.npz": "d1b0f79f1daaa45ae0a6b6815dfdf786b9b5918c6838ae35727cd1cbeb3c2d23",
+    "assets/layer21.npz": "0c6703b43a041993ce15e4038c57070957317329b542891ea649a2c1df5685a5",
+    "assets/layer22.npz": "2947d19c23840a6930ea0eb0a11567b49978caeaec392907d2bd088890dab7cc",
+    "assets/layer23.npz": "40da5699ed1899b328dac18e4bb05d8de72ae1e96338d08a77cafdefc8d31c36",
+    "assets/layer24.npz": "7b0002eb9cbfc1abac51f82fbc01535738cedd29d27123f0c7689a7bd43742b6",
+    "assets/layer25.npz": "1d4b4cd7fbe815c7d4892de1ac555ea8d5e8e425db9232e940e5e86167b81cf0",
+    "assets/layer26.npz": "7aee2ef847af1f376c3c9de6384e603e9a65dd2f5a2499eb426d3457516d2e84",
+    "assets/layer27.npz": "2a860f34a363eaad361696c38ef028e770f2a34c4d52252e4c0cb88c1fc95e73",
+    "assets/layer28.npz": "48b0f9de037c55c288ae16d084ed9a064b92c8eba4d0afb38efdd553e74df39d",
+    "assets/layer29.npz": "bd17d473d9a9ecebf233caff3ae8002103617268e73bcaae6ab652c8e36f3d57",
+    "assets/layer30.npz": "c573fe16a9bb61c58bb300cdd2047264de8a8759ce73ba4a5b61dbe0f46778e5",
+    "assets/layer31.npz": "5c1c889abc749525c181fbfdebe653cce6e48d03bfbc45716fd0cf492bdd817a",
+    "assets/layer32.npz": "aedf97ca11db49b7e780686d3f3c0b67fe261dc0714cdc6a74cd926a394b65c1",
+    "assets/layer33.npz": "2da99e9c0f077971f35cb4329e92d67ea56f0e124d87bbc9eb254b83c7400c54",
+    "assets/layer34.npz": "bc3cf052331b6cfd50f1e2f88df2833ce2e11cbbb51559dc1942448127953303",
+    "assets/layer35.npz": "de6cfbe8c8c88cb98f78a26bb89cb5440f677ecb9e7d9290deb16269d23759b0"
+  },
+  "sources": {
+    "src/study.py": "975d35e7aa9e50602bdc2a955950ca0e8d9d7ce02d4fe3e2a5b93e02960d1ad3",
+    "protocol.json": "c59546dae0209df32edf67138518ca1ec345a6c20490b4458b5536e705b0cacc"
+  },
+  "external_audit_source_sha256": "b86c049cd3b9cf0e4dc0ba998d5a4f8246d99eaa20170d2c4e4e53d833fe948b",
+  "calibration_manifest_sha256": "035eea8edd30912105e678419e0da3f0730f2bab2169f94143cf1de89d006ad6",
+  "calibration_files": {
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_107.npz": "27f65c4bfd5f641f644718904d952fc21061ac50607db1e42c08c693c651563b",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_118.npz": "cbcacdf60db0fe9be80e54799a11f0ff1a7ffe99a40abff50a338e2933ee17b8",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_125.npz": "58f7581cded5c5052587f110879cc289d0b97e25565a6de4d8bc02aa6ece3763",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_127.npz": "70dceb15b941d92157080a98436ae04fa12b2f0e6a19769560d79a239dff9d5a",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_16.npz": "22e87afe3909f7d68285d6cfe7d16e8792b39cfbda14f4b6b79b86a9beaaf123",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_35.npz": "000e9d7805340c813b7e0f0a9e856ceda73a67eab56afb1278f7fc575295b1b0",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_4.npz": "8b05de904f88c54b6324cd1eec4af6aeb70a9a154c1b9590e088365115688b92",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_43.npz": "988c80393325b0905524b1b0ae1d384031d9e292284b633e72cb4d9d9ec68b02",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_81.npz": "deb0fbd3ecf78b8ad4a99038acc5ca5ee82f521355df9cc6ab84f0feef10f025",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_gov_report_9.npz": "38bf3c8a79ff49e522ee17b2eadb3b229a554f8050530da35255d19b375da9fb",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_10.npz": "9e8aeb7b1b4347f088df3c2bc24cd0770619e7332c484a2862b3d3c1e74f5ecc",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_12.npz": "854f387178e4f49fb4b27367455596bcb4d315307540927b27330059132a027f",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_129.npz": "fb63e341142039199f7af4cfbb264d7e73ffa57835a6766c1c00cda3fd3f0541",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_152.npz": "8858b11e178cbc80b16bf4dfa0e4c32b12be0e0556c28d2336f881004c329775",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_166.npz": "57f3c5621314a30419400ba3265eaaf784acc19b47117de4ee80da4497feb304",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_177.npz": "7bc352fa0b9523511d82035b9ffa38c7e8945a7747f770d46ad5d3e29ae4b093",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_53.npz": "a461c1e73acff28f8684da86e7d9eab6c875b14d96a216758ed9eadbdbbf50e4",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_73.npz": "1f3e7d4c4c39b7bb22fa0d20b5ed92b670d0823228286cae388eb7b7d4e49cc0",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_76.npz": "680125a66b369b7c77809a2d39747c23e9dec64e224b0b1792b463df798bc3bd",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_hotpotqa_80.npz": "9bb2e16c32da75f183db677c2e914ceebc82365d1e148892efaf0db56ee2c2c0",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_230.npz": "8d1e00cf9aa56aca10015e67e33c8063f7298fdfb01d8da748430f8cad901e8a",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_300.npz": "1c347564fa03035abee36c0e537ade4992f68f66ef5ec8708f740864c057ea39",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_397.npz": "2e72e479711cd54c14cef5876bbc5f228f191ea0be29a7ff4040200904fbba47",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_42.npz": "b7f665d3b16bca3030d5416a7b14cd2f774cac9141454bfacf4278c06d490591",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_422.npz": "da594c00650eac917c7eaf824b9b410eeff2a8e421154e8bd91ad91f08279dd8",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_431.npz": "a8b404ec881c14d3bd1b10e9fd55048445265519c56bd4602d6436546f8e2fce",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_46.npz": "2ce84a9486dff01542ee8329cc0ca7bce18521f75af6adb3a6c04b6e9d645a79",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_465.npz": "3857575e086734f1a08bf98fbaf652d939f6e77343f870cca23321b76492f514",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_476.npz": "45629f1235f8f2404c005c92e55f3368976777f9c957c79cda305d6fe73048de",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_lcc_49.npz": "11b874a3cb5ae479e39a41ac934eaeaf1d9210907f9732c1fedcf535ac07d394",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_140.npz": "3db7a0d37aecdd46cc224c372691cd0aebff712c2f0afb5e952f1cd8e0b7db7f",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_15.npz": "f8460d7cc881c402dd35364ac55a44c2b050633b4d6798c3921d814a61348969",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_17.npz": "df07c2423b218f3d85e548f4a9e9d588f508764f2bd01c66c7f1424af4e7e904",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_171.npz": "be0d1cdfe01d2a3a0c2fe6baf8360d72d423bb9181f9fcbc1690f3adcd3e5f04",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_29.npz": "266b2faaf2a8284f5bda20fc3367b3c75221872caa0f87fd55e2c3c8de5aedcd",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_5.npz": "6124d92746d62266697b89e2a9d75ff904a40b19907c4206350627ffc0b700e1",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_53.npz": "ff726e578ea1b8926cc40ee46f6a2d52039e00b4b420db0bc5af01a391aa9b22",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_59.npz": "529a966a0327691c0387fff9851d910c992423babe63123d00779857bc987627",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_79.npz": "fe0e19572001c140a19c6c0584e6c1de0786edbcc2f6aae6d782c94053a093ce",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_passage_retrieval_en_93.npz": "e9c98a508253a40ea92d417d49c18da243b04c6200e9c0c5fb2975aa52fff0d5",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_1.npz": "b07051d055be7ee36b0571565d99611aa2164ef8610158b0763b4e54237264a7",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_13.npz": "6751cef867667961cd0d4aa26b124e2ba478f558c7bc5acbbaff7568699366dc",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_153.npz": "78dcf3d02bc0e8a924660c420f7a1919ef835bcfd1700c2062461b07b9b4c797",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_158.npz": "65bfec7434dc01c1ac7952f791a2f27b346244e244792fb875bfb547e4996404",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_164.npz": "4ae36a9323a0c2a983d255fbaef72dfee07d581f23b2a851cf8a1d203e1e1fc2",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_165.npz": "13c8d7251b92411b45ba5a9870f3e9c49fd3e0ace7c886fce071e733855861b4",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_43.npz": "a62e8aade0a49c32f4d9b043095587f0490e380bf0524e4ed580fdc4354e3334",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_51.npz": "87e153c104cc87155d604ea1ddd0af2bc23108450767fedd4d3815486821aae8",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_52.npz": "41af36f56d3e7c3b095e803c54adfa03ab015c27be5641231443105ef8a084f9",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_qasper_53.npz": "562e295431bb9dcf3e78a77fca68314d1cc417b1bf9b9e66ab7644e5a75ca6b9",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_138.npz": "9c71de05aa9f6cbb69f297d8fa27253b49f2f6db85f5fda7a78dd490cb8ad15d",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_180.npz": "be91a34887e32c1bf2462938c604c80a1a044e86f8a9f8d20010b29496d7753d",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_188.npz": "b4f931b31b4a404dc58909e0fffcbd1e13be15efebafec33364638c7576f4e3f",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_29.npz": "c8974f8c91e684ebb545f927a3e6b1f4abcbb4f43895f8acff9c1e4e13d8485e",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_40.npz": "730c52f31fc834d9b829a8ec7dbf3fa7f8ab543b054653e6802ea3597331252d",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_46.npz": "b513236e67f3e56d25b89bedbfb76688f501935f5b381a4830497b1731c44ad2",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_58.npz": "f89809a0e78c992f5f5e86c2a003c4d4313cb10832cc81e3ee7fa22c2f23de20",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_64.npz": "ff844acb411d6e0c7c5bf48d3e69b451ec17011f1e090e52ec3a0d90b95f1b04",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_69.npz": "ed303a94e4d10ab93c25dd836b4f539a677f6ed0350492f7ea86ee4e9e96dba1",
+    "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/calibration/longbench_trec_75.npz": "a374ddad76f594a1ccbe6a5b778167b9dbf4d2a6f26744cb0b3c7df55dd84be8"
+  },
+  "panel": [
+    {
+      "index": 0,
+      "case_id": "HumanEval/1",
+      "input_ids_sha256": "5de2400272736fab15086c22aeac7abbc9bed65d3567b249366b5ed4cb54dde0",
+      "sampling_seed": 579853320503319828
+    },
+    {
+      "index": 1,
+      "case_id": "HumanEval/4",
+      "input_ids_sha256": "8bb792599432ccb8f4aa0f079475f7fab5125c6b91262f7491cf95ccddedfd88",
+      "sampling_seed": 2234631428711659692
+    },
+    {
+      "index": 2,
+      "case_id": "HumanEval/5",
+      "input_ids_sha256": "acfecb15b5a8f4272eb2cebb25e5d7d60d0b1c9854460b6fa65a191f438dbb30",
+      "sampling_seed": 7836393832113575802
+    },
+    {
+      "index": 3,
+      "case_id": "HumanEval/6",
+      "input_ids_sha256": "a4c06fcfff3e3dbd7f5a15d58b08416ec89d9181df7d1356cec416006f89f296",
+      "sampling_seed": 5109565738123891805
+    },
+    {
+      "index": 4,
+      "case_id": "HumanEval/10",
+      "input_ids_sha256": "94dcfa3a7f564094d3e770d057ca88c5a57baf809a8670adef8885d57074e801",
+      "sampling_seed": 4140878414406861923
+    },
+    {
+      "index": 5,
+      "case_id": "HumanEval/11",
+      "input_ids_sha256": "6cf59df4550efa435d51899fc3ac5f364001f4543f0614800a48c2be1b7cb5e1",
+      "sampling_seed": 3725521389926613298
+    },
+    {
+      "index": 6,
+      "case_id": "HumanEval/17",
+      "input_ids_sha256": "290b9d77ab642893dd601f46a9b227beb34a8bcc6ce0f9add88aa42d0d9c8b1d",
+      "sampling_seed": 1208934198309091874
+    },
+    {
+      "index": 7,
+      "case_id": "HumanEval/33",
+      "input_ids_sha256": "36c70c7069d8975e9dbd66c41f0a159eaf0d1fa8801ed6b8dc3dbd26c377bf39",
+      "sampling_seed": 1183185347145676415
+    },
+    {
+      "index": 8,
+      "case_id": "HumanEval/36",
+      "input_ids_sha256": "8f769a44b56d8d109db91f0e349603768b7d0c3841ee7254d287bd92dc18010b",
+      "sampling_seed": 5853667906662659224
+    },
+    {
+      "index": 9,
+      "case_id": "HumanEval/38",
+      "input_ids_sha256": "ccdf813dc51a3b26f83b35e888806d7bf0756b3a1eb6f3e03723f9c769b47628",
+      "sampling_seed": 5166333439601262662
+    },
+    {
+      "index": 10,
+      "case_id": "HumanEval/39",
+      "input_ids_sha256": "8b41ba1984e737669b564ccbfb658c6685012c53227fca0ced5d36ba86aba4e0",
+      "sampling_seed": 3066301412413078459
+    },
+    {
+      "index": 11,
+      "case_id": "HumanEval/41",
+      "input_ids_sha256": "072626889623671b3ba697134b88083522e11a5b01c1242c2db1dd4a977e4d00",
+      "sampling_seed": 6863514973440546284
+    },
+    {
+      "index": 12,
+      "case_id": "HumanEval/45",
+      "input_ids_sha256": "3b1c994e2cc5743a1a34e44a2a7d7f2cb2209f3ac23b4f9531ee5e17e230dc70",
+      "sampling_seed": 8426111540768532625
+    },
+    {
+      "index": 13,
+      "case_id": "HumanEval/67",
+      "input_ids_sha256": "5634e17ec5fbc176fa2a58203836a75144ea92c92cf2ca618fe224b0e363f6bd",
+      "sampling_seed": 7115037808997194096
+    },
+    {
+      "index": 14,
+      "case_id": "HumanEval/79",
+      "input_ids_sha256": "cb425dd01ec3f96a555ec3667f4b6ecfb1476acdad9b3dde2daecac86c5b299f",
+      "sampling_seed": 5728962140430238655
+    },
+    {
+      "index": 15,
+      "case_id": "HumanEval/91",
+      "input_ids_sha256": "efbd13bf24b1cc35202dd9e5d87d4a512243e2aaa5ca9df35ba00ef2275b021a",
+      "sampling_seed": 5011145051953395120
+    },
+    {
+      "index": 16,
+      "case_id": "HumanEval/94",
+      "input_ids_sha256": "7c3cb40367c203d019d2771c64ee11ecd51dd64754a1e7affc09028dfec7846c",
+      "sampling_seed": 7053748691549418582
+    },
+    {
+      "index": 17,
+      "case_id": "HumanEval/98",
+      "input_ids_sha256": "5d52125cb534ce57291c3b61be205e8a54d8942a1fb696bae6428703e22c8aa4",
+      "sampling_seed": 1594962547059422209
+    },
+    {
+      "index": 18,
+      "case_id": "HumanEval/106",
+      "input_ids_sha256": "c5e7334ee9ac01bae5544368d3d4c38676cae1ac2a6af666be3c283360ac706a",
+      "sampling_seed": 2565072929891506858
+    },
+    {
+      "index": 19,
+      "case_id": "HumanEval/107",
+      "input_ids_sha256": "eee3ed41855322272fab7c1a4ad3ff06c8364e5147f51acae5c86f1f58568480",
+      "sampling_seed": 2369373364767373664
+    },
+    {
+      "index": 20,
+      "case_id": "HumanEval/122",
+      "input_ids_sha256": "ec18318ff99af8e1f6218552dfd11d388c850b64a402c0c86c95c8050e94b2f1",
+      "sampling_seed": 207719060857852307
+    },
+    {
+      "index": 21,
+      "case_id": "HumanEval/127",
+      "input_ids_sha256": "cc8d743c82b5c4878ec588d78d15a3d907c57500dc68ed72d46e395a3c385207",
+      "sampling_seed": 4572672296014164324
+    },
+    {
+      "index": 22,
+      "case_id": "HumanEval/130",
+      "input_ids_sha256": "398d6fbfd4e77bac06e238b0795cf020110501cfc03a4703564c28de35364de3",
+      "sampling_seed": 5273929405839633582
+    },
+    {
+      "index": 23,
+      "case_id": "HumanEval/133",
+      "input_ids_sha256": "be69d120beaa23e85326d2a95a7fd65230bce76e2a066c5b674ad515755ba635",
+      "sampling_seed": 3951086344171706039
+    },
+    {
+      "index": 24,
+      "case_id": "HumanEval/135",
+      "input_ids_sha256": "ef4c82aac1bae21fbceed66430d555b87c0b5cd046feb31b2816493b33525543",
+      "sampling_seed": 8498407101413745387
+    },
+    {
+      "index": 25,
+      "case_id": "HumanEval/137",
+      "input_ids_sha256": "037bb2f07693673c354cee5e80e8a6c69b130e55d9e90baae696072d4ede396c",
+      "sampling_seed": 6398998743936733414
+    },
+    {
+      "index": 26,
+      "case_id": "HumanEval/139",
+      "input_ids_sha256": "69950e53a1f2018f8abd83dae9b5ccea34382348390f596b72096f642c8ae99f",
+      "sampling_seed": 8774315733347946178
+    },
+    {
+      "index": 27,
+      "case_id": "HumanEval/141",
+      "input_ids_sha256": "543991c0e94fab6912674e751f70e38be7ef4d0f0fc6778b4e7693a9c03a62c8",
+      "sampling_seed": 2348582025177616618
+    },
+    {
+      "index": 28,
+      "case_id": "HumanEval/153",
+      "input_ids_sha256": "4ffd4f5975c62f220f0fdd24b41b0fe5e96ba97a781248a88ee8ec63efbf961d",
+      "sampling_seed": 9156727107679810142
+    },
+    {
+      "index": 29,
+      "case_id": "HumanEval/155",
+      "input_ids_sha256": "a2575fcb88cd971bc7387d1e47aec2b73a55e00e164426bb9e7b0f6dce7122b1",
+      "sampling_seed": 571477671846266326
+    }
+  ],
+  "reuse_raw": {
+    "0": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000000.json",
+      "sha256": "1dcd7fb81a465b9da3bfc6b0c4b2a0b8202457292cd3ea67d828b8ff42980782",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "1": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000001.json",
+      "sha256": "a6615ebf346892bc0c3287953afc4ed95127ed071c3ed9a0833a18c0ccfb5e98",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "2": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000002.json",
+      "sha256": "51c95f46dc7deecc3335b48c8c847a7c4be208d168c97f12d60187a9bf757190",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "3": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000003.json",
+      "sha256": "e4495f72e159dabe67bef1f4cd9a8e76712e0151c5ab0b6ebc8cff5be6779804",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "4": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000004.json",
+      "sha256": "fb7aabd4a83639b7cb31d23004bb7240caf7cf6dfc78c7a83564a3a71043c014",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "5": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000005.json",
+      "sha256": "a27d5bb80b8d75e4eaf24de2b51db1558737696ec3b1a6b5812ce8d1ec0659fc",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "6": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000006.json",
+      "sha256": "b54b3d6853be72083e47d32050dd7522bb83da6cdf1846cb8ff68c74bdd5e724",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "7": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000007.json",
+      "sha256": "6dad07e9dca44b5849e7c29da4d3adffa6fb680a1c180ecadaf509c8ff74d83a",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    },
+    "8": {
+      "path": "/home/wanglin/kvarn-profile-20261019/experiments/factorial_e2e90_20261110/results/E0_B0_R3_C3_budget3_S0/000008.json",
+      "sha256": "4025d6008e152c25a56498f1547a24d309ddff5ee61946d53073769dc1746319",
+      "run_fingerprint": "840b89cffc5a2c17fec5d7d52e2fb4b6f21d188fa9c90ec95c31d55d91156197"
+    }
+  },
+  "support_summary": [
+    {
+      "layer": 0,
+      "median_K_ess": 3.631147493673969,
+      "median_V_ess": 4.578803646839856,
+      "mean_K_alpha": 0.2851084744313789,
+      "mean_V_alpha": 0.31120861937801136
+    },
+    {
+      "layer": 1,
+      "median_K_ess": 6.355545731574173,
+      "median_V_ess": 1.836604075827112,
+      "mean_K_alpha": 0.38120216559504805,
+      "mean_V_alpha": 0.26862323245470865
+    },
+    {
+      "layer": 2,
+      "median_K_ess": 3.8181066916642927,
+      "median_V_ess": 5.565173486277685,
+      "mean_K_alpha": 0.3095809545958848,
+      "mean_V_alpha": 0.3743958973574343
+    },
+    {
+      "layer": 3,
+      "median_K_ess": 3.4667490420031317,
+      "median_V_ess": 6.652867802439774,
+      "mean_K_alpha": 0.26511457205159394,
+      "mean_V_alpha": 0.37176366902019575
+    },
+    {
+      "layer": 4,
+      "median_K_ess": 5.685038609695258,
+      "median_V_ess": 10.488077100245178,
+      "mean_K_alpha": 0.37150180427154483,
+      "mean_V_alpha": 0.47194016645106174
+    },
+    {
+      "layer": 5,
+      "median_K_ess": 5.540548175733669,
+      "median_V_ess": 10.612030912571,
+      "mean_K_alpha": 0.36423107905148205,
+      "mean_V_alpha": 0.506114844594768
+    },
+    {
+      "layer": 6,
+      "median_K_ess": 3.25961881173145,
+      "median_V_ess": 5.470302430811211,
+      "mean_K_alpha": 0.28394205505837505,
+      "mean_V_alpha": 0.37119260459717385
+    },
+    {
+      "layer": 7,
+      "median_K_ess": 4.278905289746256,
+      "median_V_ess": 4.9809060577977835,
+      "mean_K_alpha": 0.2992724029126938,
+      "mean_V_alpha": 0.34384948237281693
+    },
+    {
+      "layer": 8,
+      "median_K_ess": 4.191649158748543,
+      "median_V_ess": 6.4170647111997186,
+      "mean_K_alpha": 0.29635235714397135,
+      "mean_V_alpha": 0.38010709267214365
+    },
+    {
+      "layer": 9,
+      "median_K_ess": 4.307109503114338,
+      "median_V_ess": 7.372281036954504,
+      "mean_K_alpha": 0.2971155906837409,
+      "mean_V_alpha": 0.41805285132384723
+    },
+    {
+      "layer": 10,
+      "median_K_ess": 5.543450874770819,
+      "median_V_ess": 6.676173360812132,
+      "mean_K_alpha": 0.3507426898811696,
+      "mean_V_alpha": 0.3872227529147885
+    },
+    {
+      "layer": 11,
+      "median_K_ess": 4.216665634364127,
+      "median_V_ess": 5.104140043434069,
+      "mean_K_alpha": 0.2893509835236973,
+      "mean_V_alpha": 0.3295512484919846
+    },
+    {
+      "layer": 12,
+      "median_K_ess": 3.374036166278425,
+      "median_V_ess": 3.6266786323434923,
+      "mean_K_alpha": 0.2525423968376783,
+      "mean_V_alpha": 0.2598044293584211
+    },
+    {
+      "layer": 13,
+      "median_K_ess": 4.505649182014805,
+      "median_V_ess": 5.687054509624627,
+      "mean_K_alpha": 0.31194983514565267,
+      "mean_V_alpha": 0.3552970265337214
+    },
+    {
+      "layer": 14,
+      "median_K_ess": 5.783344245032248,
+      "median_V_ess": 7.606899597818694,
+      "mean_K_alpha": 0.3589154648460747,
+      "mean_V_alpha": 0.4243265833874803
+    },
+    {
+      "layer": 15,
+      "median_K_ess": 5.7275509399350355,
+      "median_V_ess": 6.438635833649173,
+      "mean_K_alpha": 0.3577080032228171,
+      "mean_V_alpha": 0.39546785050698596
+    },
+    {
+      "layer": 16,
+      "median_K_ess": 4.473893747826658,
+      "median_V_ess": 4.531066345902219,
+      "mean_K_alpha": 0.30130750933078376,
+      "mean_V_alpha": 0.3234854100230613
+    },
+    {
+      "layer": 17,
+      "median_K_ess": 6.525432291973225,
+      "median_V_ess": 8.067920310764546,
+      "mean_K_alpha": 0.387674484966008,
+      "mean_V_alpha": 0.42197542453006387
+    },
+    {
+      "layer": 18,
+      "median_K_ess": 5.516376180731173,
+      "median_V_ess": 6.394337588032679,
+      "mean_K_alpha": 0.3540020404743142,
+      "mean_V_alpha": 0.37820203480702264
+    },
+    {
+      "layer": 19,
+      "median_K_ess": 5.62702169056857,
+      "median_V_ess": 6.838482601723737,
+      "mean_K_alpha": 0.35154103785688384,
+      "mean_V_alpha": 0.40900681791548943
+    },
+    {
+      "layer": 20,
+      "median_K_ess": 4.2981660651032,
+      "median_V_ess": 4.195227604302161,
+      "mean_K_alpha": 0.295395128372282,
+      "mean_V_alpha": 0.30615236749802
+    },
+    {
+      "layer": 21,
+      "median_K_ess": 3.4828347080529842,
+      "median_V_ess": 3.3691779219477445,
+      "mean_K_alpha": 0.2583282019996439,
+      "mean_V_alpha": 0.2507572282520233
+    },
+    {
+      "layer": 22,
+      "median_K_ess": 5.162633230501389,
+      "median_V_ess": 7.39331409257664,
+      "mean_K_alpha": 0.3338610500330454,
+      "mean_V_alpha": 0.4127247282361307
+    },
+    {
+      "layer": 23,
+      "median_K_ess": 3.8507797829450223,
+      "median_V_ess": 3.0488841507524627,
+      "mean_K_alpha": 0.27614885016520674,
+      "mean_V_alpha": 0.26205299790219067
+    },
+    {
+      "layer": 24,
+      "median_K_ess": 5.520299454034058,
+      "median_V_ess": 6.952916106237479,
+      "mean_K_alpha": 0.34574864737083066,
+      "mean_V_alpha": 0.3977811302811557
+    },
+    {
+      "layer": 25,
+      "median_K_ess": 4.105027838938436,
+      "median_V_ess": 5.817807213976899,
+      "mean_K_alpha": 0.28588569562995336,
+      "mean_V_alpha": 0.3665145728847896
+    },
+    {
+      "layer": 26,
+      "median_K_ess": 4.653902206695934,
+      "median_V_ess": 5.221589359253912,
+      "mean_K_alpha": 0.3205283076133898,
+      "mean_V_alpha": 0.34597901445132784
+    },
+    {
+      "layer": 27,
+      "median_K_ess": 4.676046049100244,
+      "median_V_ess": 9.184652227128076,
+      "mean_K_alpha": 0.3093008607715689,
+      "mean_V_alpha": 0.46971077685150026
+    },
+    {
+      "layer": 28,
+      "median_K_ess": 6.778457702761887,
+      "median_V_ess": 10.302179867593669,
+      "mean_K_alpha": 0.39568169956347543,
+      "mean_V_alpha": 0.49831491138039175
+    },
+    {
+      "layer": 29,
+      "median_K_ess": 4.003809360778023,
+      "median_V_ess": 8.988265196463722,
+      "mean_K_alpha": 0.28137059767240485,
+      "mean_V_alpha": 0.47126835814874546
+    },
+    {
+      "layer": 30,
+      "median_K_ess": 3.422866031922589,
+      "median_V_ess": 5.099083849229837,
+      "mean_K_alpha": 0.25857771740329866,
+      "mean_V_alpha": 0.33883845669068335
+    },
+    {
+      "layer": 31,
+      "median_K_ess": 4.433650069685125,
+      "median_V_ess": 7.0262413317017245,
+      "mean_K_alpha": 0.3059782186716916,
+      "mean_V_alpha": 0.40337459157590183
+    },
+    {
+      "layer": 32,
+      "median_K_ess": 4.43238803209061,
+      "median_V_ess": 7.733867036084853,
+      "mean_K_alpha": 0.30237628765790414,
+      "mean_V_alpha": 0.4342394602959918
+    },
+    {
+      "layer": 33,
+      "median_K_ess": 4.989677831495875,
+      "median_V_ess": 4.728402912484736,
+      "mean_K_alpha": 0.32539409244984685,
+      "mean_V_alpha": 0.32239798991478424
+    },
+    {
+      "layer": 34,
+      "median_K_ess": 3.5229749593646167,
+      "median_V_ess": 5.05801426588018,
+      "mean_K_alpha": 0.2600570547924498,
+      "mean_V_alpha": 0.3383924273212218
+    },
+    {
+      "layer": 35,
+      "median_K_ess": 3.528934884988563,
+      "median_V_ess": 4.98727922853697,
+      "mean_K_alpha": 0.2536051679744698,
+      "mean_V_alpha": 0.328156615799011
+    }
+  ],
+  "fingerprint": "548a73c6e81c7b4ec14637cb75568390c208f68917023c6bc3908871d6f5e435"
+}

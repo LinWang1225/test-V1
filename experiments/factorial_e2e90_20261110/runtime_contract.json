@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "phase": "logical_cost_algorithm_reference_with_full_decode_cuda_graphs",
+  "model_scope": "Unmodified native vLLM Qwen3-4B layers/scheduler/sampler; runtime-only attention plugin; FULL_DECODE_ONLY captures model, store, dynamic controller and attention; matched FP16 prefill runs eagerly",
+  "prefill": "Native FP16 FlashAttention for every 512-token chunk, including a one-token final chunk. Compressed KV is initialized before final prefill returns. Shadow KV is never read by compressed decode.",
+  "rotation": "Post-RoPE K and Q use the same orthogonal K basis; V uses its own orthogonal basis and attention output is inverse-rotated before the native output projection. Identity stores no matrix; Hadamard-sign is shared; KLT is fixed per layer/head/side from calibration only.",
+  "read_units": {
+    "K": "layer x KV head x 128-token page x transformed channel",
+    "V": "layer x KV head x token x all 128 transformed channels"
+  },
+  "reconstruction_groups": {
+    "R0": "Global per-layer/head/side/channel FP16 mean and scale",
+    "R1": "R0 plus FP16 per-128-token/head/channel amplitude multiplier; clamp to [1e-4,65504], encode and decode with the same rounded multiplier",
+    "R2": "FP16 mean and scale per-128-token/head/channel on both sides; scale floor 1e-4",
+    "R3": "R2 with K group 128 tokens and V group 32 tokens"
+  },
+  "partial_groups": "Use only arrived tokens, exclude padding from moments. Recompute active-group statistics, round deployed parameters, and re-encode every arrived token of that group. Closed groups are immutable. Keep and account for the current FP32 128-token staging page on each side.",
+  "bit_prefix": "One static four-bit word; depth b reads its b most significant bits. LUT depth zero is standardized zero, so reconstruction is exactly the declared mean and token stays in softmax.",
+  "budgets": "Independent K/V upper bounds at every layer and decode step: payload bits <= target mean bits x actual scalar element count. Integer b in 0..4; charge actual elements in a partial K page. No cross-layer or cross-request borrowing.",
+  "allocator": "Fixed deterministic positive-jump convex-envelope greedy with an affordable residual pass, respecting prefix prerequisites. Empirical curves are not forcibly made monotone. Exact only on the validated equal-cost diminishing-return special case; arbitrary integer knapsack optimality is not claimed.",
+  "risk_definitions": {
+    "notation": "q[h,g,c] is the current query in the K basis, d=128, p_hat[h,g,t] is softmax after selected K reconstruction, n_j is the actual K-page element count, D_s[h,c,b] is matched physical reconstruction MSE, J_s[h,c,b] is normalized Jacobian-conditioned MSE. g indexes the four query heads sharing a KV head.",
+    "C0_K": "n_j * sum_g(q[h,g,c]^2)/d * sigma_global_K[h,c]^2 * rho[b]",
+    "C0_V": "sum_g(p_hat[h,g,t]^2) * sum_c(sigma_global_V[h,c]^2) * rho[b]",
+    "rho": [
+      1.0,
+      0.25,
+      0.0625,
+      0.015625,
+      0.00390625
+    ],
+    "C1_K": "n_j * sum_g(q[h,g,c]^2)/d * D_K[h,c,b]",
+    "C1_V": "sum_g(p_hat[h,g,t]^2) * sum_c(D_V[h,c,b])",
+    "C2": "C1 with each channel curve multiplied by r[j,h,c] = mean_arrived((x_rebased - deployed_mean)^2) / calibration_mean((x_rebased - deployed_mean)^2). Statistics are independent of the R1 reconstruction multiplier. FP16 ratio clipped to [0,65504]. V ratios are shared per 128-token page, then summed by channel and used by each token unit.",
+    "C3": "Use J instead of D in C1. J[h,c,b] = sum_calibration(w[h,t,c] * reconstruction_error[h,t,c,b]^2) / sum_calibration(w[h,t,c]). K w is the diagonal attention-output Jacobian computed from the selected-basis Q, p^2 and ||v_t-o||^2/d; V w is sum_g(p^2).",
+    "C3_factorization": "J is a sensitivity-conditioned residual curve, not the unnormalized mean Jacobian energy. Do not multiply by an extra mean calibration w. Current q^2 or p_hat^2 enters the live risk once. This is a declared conditional-error surrogate, not an unbiased exact output-error estimator or certificate."
+  },
+  "calibration": {
+    "requests": 60,
+    "source": "Original frozen calibration IDs and token IDs, including their historical non-thinking/truncation policy; evaluation inputs remain complete thinking prompts",
+    "generation": "Native FP16 greedy, 64 decode queries, ignore EOS, no test answers",
+    "probe_positions": [
+      1,
+      8,
+      32,
+      64
+    ],
+    "per_event": "One deterministic aligned, complete, already-arrived 128-token page per layer, with native Q and explicitly recomputed full-context P/O",
+    "change_from_old_capture": "128 contiguous tokens per event instead of 32 scattered tokens; sample mass increases fourfold, equally for every E/B/R configuration, to permit honest 128-token local-statistic fitting",
+    "fit_budget": "All configurations use the same 60 x 4 x 128 samples per layer/side/head, 8192 uniform histogram bins and up to 100 Lloyd iterations per node",
+    "E0_K": "Diagonal attention-output Jacobian weighted physical reconstruction error",
+    "E0_V": "Attention squared weighted physical reconstruction error",
+    "E1_K": "Exactly the E0 K tree and curves",
+    "E1_V": "0.5 ordinary physical MSE plus 0.5 attention weighted physical MSE, with attention weights normalized to unit mean per head",
+    "limitations": "Short historical calibration trajectories and complete calibration groups may not match long thinking or incomplete online groups. Fit and risk proxies are evaluated end to end rather than assumed exact."
+  },
+  "metadata_representation": {
+    "S0": "Persistent FP32 five-point curves",
+    "S1": "Persistent FP32 four gains; reconstruct offset-free curve in temporary FP32 workspace",
+    "S2": "Persistent FP16 four gains; convert to temporary FP32 workspace for allocation",
+    "anchors": "No D4 anchor for fixed-budget allocation; absolute predicted distortion is not reported from offset-free curves. Actual diagnostic errors use independent references. Count any added anchor if absolute predicted error is later required.",
+    "ties": "Stable unit order then shallowest jump; finite-precision drift is measured, not assumed absent"
+  },
+  "diagnostics": "At declared decode probe positions, compare all five depths and selected dynamic depths against raw arrived KV on the same live compressed trajectory. Host reference-history writes are batched outside graph replay; diagnostic raw KV and errors never enter the controller. Diagnostic buffers/transfers are instrumentation, with no packed-cache deployment memory claim.",
+  "cost_accounting": {
+    "payload": "Element-weighted logical prefix bits, separate K/V and all five depth counts",
+    "metadata": "Active global resident bytes with shared matrices deduplicated; local allocated capacity; metadata update writes; decision reads; active uint8 depth indices; basis matrices",
+    "matched_total_read_view": "Payload plus compulsory per-step shared decoder-parameter footprint (each active group and full head LUT once), decision metadata, active uint8 depth indices, and one basis-matrix operand per transform. This is an explicit logical cost model, not measured DRAM traffic. Global residence and writes are reported separately and not added as bytes per read.",
+    "matching": "Use additional payload caps to match this total-read model or compare overlapping Pareto envelopes. An equal-payload run alone is not labeled equal-total-cost. Main 96-run counts exclude these extra matched-cost runs.",
+    "implementation": "One uint8 reference codeword per scalar; conditional payload loads for depth zero, full codeword storage otherwise. Real bit-plane kernels and hardware claims remain a separate phase."
+  },
+  "validation_separation": "Short output limits and synthetic 513-token prefill fixtures exist only under checks/. They never enter formal quality results. Formal generation uses the full native 40960-token context boundary and no task-specific output limits.",
+  "failure_policy": "Atomic completed outputs only; failed requests have separate durable records with input/method identity. Restart in a fresh worker, skip failed cases until explicitly retried, and leave quality summaries incomplete while any of 90 cases is missing.",
+  "cuda_graph": {
+    "mode": "FULL_DECODE_ONLY",
+    "compilation_mode": "NONE",
+    "capture_batch_size": 1,
+    "context_buckets": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      40960
+    ],
+    "dynamic_lengths": "Read native device seq_lens on every replay; padded units have zero cost and zero attention mass",
+    "recapture": "Recapture when configuration or context bucket changes; device active flag preserves codewords, reconstruction parameters, raw staging and accounting during warmup/capture",
+    "diagnostics": "Latest raw KV/Q/output snapshots are copied on GPU inside graph; batched CPU reference-history updates and diagnostic probes run after replay, outside the graph",
+    "timing": "CUDA event nodes bracket K/V allocation; sampled timing reads happen outside capture. Initial/configuration/bucket capture overhead is recorded separately; mid-request recapture also remains in elapsed time",
+    "graph_eager_comparison": "Compare the identical graph-safe GPU algorithm with capture enabled/disabled; this does not validate bit-plane compression performance or DRAM traffic"
+  },
+  "execution_order": "3-bit primary matrix and all corresponding controls first (145 x 90 completed and officially scored requests); 2-bit extension is blocked until that entire stage completes"
+}

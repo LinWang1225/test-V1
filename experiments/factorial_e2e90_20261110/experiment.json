@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "status": "validated_full_cuda_graph_ready",
+  "purpose": "Encoding x basis x reconstruction metadata x read-decision metadata on a fixed 90-case development panel",
+  "inputs": "inputs/manifest.json",
+  "inference_inputs": "inputs/inference.jsonl",
+  "scoring_inputs": "inputs/cases.jsonl",
+  "total_cases": 90,
+  "dataset_families": {
+    "humaneval": 30,
+    "math500": 30,
+    "longbench": 30
+  },
+  "dimensions": {
+    "encoding": {
+      "E0": "Jacobian_Tree",
+      "E1": "JacK_MixV"
+    },
+    "basis": {
+      "B0": "Identity",
+      "B1": "Hadamard-sign",
+      "B2": "KLT"
+    },
+    "reconstruction": {
+      "R0": "Offline mean/scale",
+      "R1": "Offline mean/scale plus local scale multiplier used in encoding and reconstruction",
+      "R2": "Local mean/scale",
+      "R3": "Local mean/scale with different K/V sharing granularity"
+    },
+    "controller": {
+      "C0": "Query-only analytic surrogate; current estimated attention importance for V",
+      "C1": "Query plus matched reconstruction MSE curves",
+      "C2": "Query plus matched MSE curves times causal local risk correction; independent of R1",
+      "C3": "Query plus matched Output-Jacobian correction curves; exact factorization must pass review"
+    }
+  },
+  "allowed_bits": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "payload": {
+    "primary_average_bits": {
+      "K": 3,
+      "V": 3
+    },
+    "extension_average_bits": {
+      "K": 2,
+      "V": 2
+    },
+    "budget_is_upper_bound": true,
+    "integer_depth_per_unit": true,
+    "weighted_by_actual_elements": true,
+    "shared_4bit_word_high_prefix": true,
+    "zero_bit": "Read no payload, reconstruct the declared mean, retain token in attention"
+  },
+  "execution_requirements": {
+    "model": "Same frozen Qwen3-4B snapshot as parent input protocol",
+    "backend": "native vLLM",
+    "closed_loop_layers": 36,
+    "input_truncation": false,
+    "task_specific_output_limits": false,
+    "generation": "Inherit thinking, sampling parameters and per-case seeds from inputs/manifest.json",
+    "test_answers_or_true_test_errors_in_controller": false,
+    "calibration": "Same frozen calibration examples and fitting budget; refit all 24 E/B/R assets and their five-depth curves for all 36 layers",
+    "online_statistics": "Arrived KV only; update decoder metadata and codewords together; record re-encoding or versioning costs",
+    "logical_cost_only_initially": true,
+    "physical_performance_claims_before_real_bitplanes": false
+  },
+  "cost_views": [
+    "Same separate K/V payload upper bounds",
+    "Same payload plus decision-metadata read cost; choose or interpolate matching total-cost points with declared accounting scope"
+  ],
+  "metadata_accounting": [
+    "global resident bytes",
+    "local peak bytes",
+    "update writes",
+    "decision reads",
+    "basis matrices and indices",
+    "decoder parameters",
+    "curve anchors when present",
+    "partial-group staging and re-encoding reads/writes",
+    "depth-selection representation"
+  ],
+  "metadata_ablation": {
+    "S0": "FP32 five-point curve; main matrix representation",
+    "S1": "FP32 four gains, same risk and allocator; compare allocation drift under finite precision",
+    "S2": "FP16 four gains, same risk and allocator; record ties, overflow, sorting/depth/quality drift",
+    "absolute_error_anchor": "Required and counted only when absolute distortion is recovered",
+    "scope": "Separate from main run counts; no duplicated S0 run when identity matches"
+  },
+  "planned_run_counts": {
+    "primary_dynamic": 96,
+    "shared_full4": 24,
+    "primary_uniform3": 24,
+    "shared_fp16": 1,
+    "primary_total": 145,
+    "primary_case_generations_before_reuse": 13050,
+    "extension_additional_dynamic": 96,
+    "extension_additional_uniform2": 24,
+    "both_budgets_total": 265,
+    "both_budgets_case_generations_before_reuse": 23850,
+    "excluded": [
+      "0/1/4-bit boundary fixtures",
+      "S1/S2 paired ablations",
+      "total-cost matched reruns",
+      "hardware measurement extensions"
+    ]
+  },
+  "launch_gates": [
+    "Verify 90-case frozen identities and inference-only schema",
+    "Freeze K/V read units, metadata group sizes, partial-group behavior and per-step/layer budget scope",
+    "Freeze prefill policy and score/softmax/output diagnostic sampling scope",
+    "Specify C0/C2/C3 equations, including basis-coordinate transformations and avoiding duplicated sensitivity factors",
+    "Audit all 864 E/B/R/layer assets with fit-source, calibration identity and normalization/precision provenance",
+    "Check nonmonotonic/increasing-gain curves with a prerequisite-aware integer allocator and small exact allocation references; do not claim general optimality for greedy allocation",
+    "Validate all depths, metadata updates, group/page boundaries, real element counts and no-payload zero-bit reads",
+    "Validate native 36-layer dispatch and own sampled closed-loop trajectories; single-layer graph checks are insufficient",
+    "Validate paired S0/S1 numerical representation and deterministic tie rules",
+    "Validate failure policy, atomic outputs, scorer identity and exact-identity reuse"
+  ],
+  "limitations": [
+    "90-case coverage sample is exploratory; it does not support full-benchmark performance claims",
+    "LongBench tasks have only 1-3 cases each; retain counts and treat subtask results as diagnostic",
+    "One fixed generation seed per case; paired sampling seeds do not ensure identical generated trajectories"
+  ],
+  "runtime_contract": "runtime_contract.json",
+  "readiness": "readiness.json",
+  "formal_runs_started": false,
+  "implementation": "Native vLLM FULL_DECODE_ONLY; device-side KV update, dynamic integer controller and attention",
+  "calibration_recapture": "Same 60 frozen requests and 64 decode queries; continuous 128-token pages replace 32 scattered tokens per event, equally for all combinations",
+  "phase_order": "phase_order.json",
+  "primary_budget": 3,
+  "extension_budget": 2,
+  "extension_gate": "All 145 primary/control configurations must finish and officially score all 90 cases"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "authorized_by": "user",
+  "authorized_at": "2026-11-24",
+  "user_instruction": "把目前表现好的E0配置迁移到E1，这三个配置先跑，跑完之后再继续没跑完的E0，先做验证",
+  "priority_runs": [
+    "E1_B1_R3_C0_budget3_S0",
+    "E1_B0_R2_C2_budget3_S0",
+    "E1_B1_R2_full4"
+  ],
+  "e0_counterparts": [
+    "E0_B1_R3_C0_budget3_S0",
+    "E0_B0_R2_C2_budget3_S0",
+    "E0_B1_R2_full4"
+  ],
+  "resume_configuration": "E0_B1_R2_C0_budget3_S0",
+  "defer_unselected_e1": true,
+  "deferred_is_eliminated": false,
+  "resume_rule": "Resume remaining E0 in original matrix order after all three E1 runs are formally scored with every case generated or durably timed out, or explicitly excluded under existing screening/manual policy.",
+  "scoring_rule": "Caps and timeouts score zero in unified reports; raw official grades preserved.",
+  "budget2_deferred": true,
+  "change_frozen_inference_or_assets": false
+}

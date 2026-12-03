@@ -1,0 +1,31 @@
+{
+  "stage": "watching",
+  "updated": "2026-12-03T14:21:02+0800",
+  "policy": {
+    "enabled": true,
+    "authorized_by": "user",
+    "authorized_at": "2026-11-11",
+    "updated_at": "2026-11-20",
+    "user_instruction": "每个配置累计5道有效配对的真实触顶或120分钟超时题即淘汰；不再按观察题数或触顶比例淘汰",
+    "screen_policy": "all_quantized_configurations",
+    "trigger": "native_context_limit_or_timeout_with_paired_fp16_eos",
+    "timeout_policy": "operations/timeout_policy.json",
+    "request_timeout_seconds": 7200,
+    "timeout_counts_as_cap_for_screening_only": true,
+    "screening_mode": "fixed_abnormal_case_count",
+    "prune_at_abnormal_cases": 5,
+    "count_each_case_once": true,
+    "rate_usage": "descriptive_reporting_only",
+    "rate_denominator": "completed or durably timed-out cases of each configuration with paired FP16 EOS, identical case, input, seed and generation parameters",
+    "scope": "full4_family_other_single_configuration",
+    "preserve_partial_results": true,
+    "count_as_completed": false,
+    "change_generation_limits": false,
+    "execution_deadline_added": true,
+    "timeout_authorization": "2026-11-19 user: 按照120分钟来检测超时淘汰",
+    "fixed_count_authorization": "2026-11-20 user: 按照你建议的规则去修改脚本",
+    "reconcile_prior_automatic_exclusions": true,
+    "preserve_manual_exclusions": true
+  },
+  "pending_trigger": null
+}

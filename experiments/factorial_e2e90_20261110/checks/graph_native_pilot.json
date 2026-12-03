@@ -1,0 +1,4216 @@
+{
+  "index": 32,
+  "parent_index": 171,
+  "case_id": "test/prealgebra/1302.json",
+  "dataset": "math500",
+  "input_tokens": 33,
+  "input_ids_sha256": "b91e90ed8a710ff451885ff1c827db3e88694b778bff6112d325624821025966",
+  "sampling_seed": 2562128583414813781,
+  "generation_config": {
+    "do_sample": true,
+    "enable_thinking": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "seed": 20261105
+  },
+  "generated_ids": [
+    151667,
+    198,
+    32313,
+    11
+  ],
+  "generated_tokens": 4,
+  "text": "",
+  "thinking_text": "<think>\nOkay,",
+  "raw_text": "<think>\nOkay,",
+  "thinking_complete": false,
+  "thinking_tokens": 4,
+  "final_tokens": 0,
+  "finish_reason": "validation_limit",
+  "natural_completion": false,
+  "native_finish_reason": "length",
+  "native_stop_reason": null,
+  "input_truncated": false,
+  "artificial_output_limit": 4,
+  "native_context_length": 40960,
+  "usable_kv_tokens": 40960,
+  "method": {
+    "identity": "E0_B0_R0",
+    "controller": "C0",
+    "budget": 3,
+    "uniform": null,
+    "representation": "S0"
+  },
+  "backend": "native vLLM FULL_DECODE_ONLY",
+  "vllm_model_classes": [
+    "vllm.model_executor.models.qwen3.Qwen3Attention",
+    "vllm.model_executor.models.qwen3.Qwen3DecoderLayer",
+    "vllm.model_executor.models.qwen3.Qwen3ForCausalLM",
+    "vllm.model_executor.models.qwen3.Qwen3Model"
+  ],
+  "upstream_audit": {
+    "source": "/home/wanglin/kvarn-profile-20261019/src/KVarN/vllm",
+    "files_checked": 1910,
+    "changed": []
+  },
+  "decode_steps": 3,
+  "decode_graph_modes": {
+    "FULL": 3
+  },
+  "layer_dispatch": {
+    "0": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          912,
+          5170,
+          23071,
+          42220,
+          36147
+        ],
+        [
+          12288,
+          6144,
+          11008,
+          17920,
+          60160
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3891200125217438,
+          "V_ms": 0.3819519877433777
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "1": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          771,
+          6401,
+          22163,
+          40907,
+          37278
+        ],
+        [
+          10752,
+          8064,
+          12288,
+          15744,
+          60672
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3901439905166626,
+          "V_ms": 0.3840000033378601
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "2": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          978,
+          4588,
+          21874,
+          46096,
+          33984
+        ],
+        [
+          8832,
+          9984,
+          13184,
+          15872,
+          59648
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.3840000033378601
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "3": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          910,
+          6163,
+          23395,
+          38601,
+          38451
+        ],
+        [
+          17408,
+          6016,
+          6144,
+          7552,
+          70400
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "4": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1678,
+          3756,
+          21018,
+          47504,
+          33564
+        ],
+        [
+          11008,
+          8192,
+          12672,
+          13568,
+          62080
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3891200125217438,
+          "V_ms": 0.38604798913002014
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "5": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1333,
+          5140,
+          22552,
+          41664,
+          36831
+        ],
+        [
+          12544,
+          7808,
+          11648,
+          10624,
+          64896
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "6": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          557,
+          4086,
+          24121,
+          44792,
+          33964
+        ],
+        [
+          7808,
+          10496,
+          13952,
+          16896,
+          58368
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38707199692726135,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "7": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          952,
+          5171,
+          23897,
+          40405,
+          37095
+        ],
+        [
+          17024,
+          5888,
+          6528,
+          8704,
+          69376
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38604798913002014,
+          "V_ms": 0.3891200125217438
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "8": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          767,
+          4106,
+          22602,
+          46930,
+          33115
+        ],
+        [
+          10240,
+          10368,
+          10880,
+          13696,
+          62336
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3891200125217438,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "9": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1585,
+          6415,
+          21468,
+          38999,
+          39053
+        ],
+        [
+          12928,
+          7296,
+          10624,
+          12672,
+          64000
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38707199692726135,
+          "V_ms": 0.38809600472450256
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "10": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1077,
+          3910,
+          22733,
+          46016,
+          33784
+        ],
+        [
+          4736,
+          11008,
+          15744,
+          24064,
+          51968
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.392192006111145,
+          "V_ms": 0.3891200125217438
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "11": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          667,
+          3558,
+          23262,
+          47654,
+          32379
+        ],
+        [
+          10880,
+          7424,
+          12928,
+          15872,
+          60416
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38707199692726135,
+          "V_ms": 0.3850240111351013
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "12": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1228,
+          3778,
+          21597,
+          48080,
+          32837
+        ],
+        [
+          8320,
+          9216,
+          14848,
+          16896,
+          58240
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.38809600472450256
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "13": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3007,
+          5655,
+          20291,
+          37945,
+          40622
+        ],
+        [
+          11776,
+          8960,
+          10752,
+          12032,
+          64000
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38604798913002014,
+          "V_ms": 0.3911679983139038
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "14": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1224,
+          4481,
+          23104,
+          42973,
+          35738
+        ],
+        [
+          10496,
+          9728,
+          11904,
+          12544,
+          62848
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3901439905166626,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "15": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          2312,
+          3750,
+          22067,
+          42888,
+          36503
+        ],
+        [
+          15232,
+          6656,
+          8704,
+          9216,
+          67712
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3829759955406189,
+          "V_ms": 0.3840000033378601
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "16": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3961,
+          3269,
+          19869,
+          42131,
+          38290
+        ],
+        [
+          10240,
+          8064,
+          12288,
+          17792,
+          59136
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.3911679983139038
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "17": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3776,
+          5723,
+          18770,
+          37707,
+          41544
+        ],
+        [
+          12672,
+          7936,
+          9856,
+          13312,
+          63744
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38604798913002014,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "18": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1959,
+          4381,
+          22666,
+          41209,
+          37305
+        ],
+        [
+          11136,
+          7040,
+          10752,
+          20352,
+          58240
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38092800974845886,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "19": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1671,
+          6040,
+          22410,
+          37896,
+          39503
+        ],
+        [
+          11904,
+          6144,
+          12544,
+          16384,
+          60544
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38092800974845886,
+          "V_ms": 0.392192006111145
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "20": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          4998,
+          6798,
+          18137,
+          30860,
+          46727
+        ],
+        [
+          11904,
+          8192,
+          10112,
+          15104,
+          62208
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3840000033378601,
+          "V_ms": 0.39321601390838623
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "21": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3142,
+          5196,
+          22162,
+          35040,
+          41980
+        ],
+        [
+          10368,
+          8192,
+          12672,
+          16128,
+          60160
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3819519877433777,
+          "V_ms": 0.3840000033378601
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "22": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          4801,
+          4885,
+          18167,
+          37327,
+          42340
+        ],
+        [
+          11392,
+          9344,
+          10368,
+          13184,
+          63232
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38092800974845886,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "23": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          4306,
+          5418,
+          18690,
+          36662,
+          42444
+        ],
+        [
+          13696,
+          7040,
+          9344,
+          12928,
+          64512
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3850240111351013,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "24": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          7082,
+          6771,
+          14945,
+          28989,
+          49733
+        ],
+        [
+          10240,
+          8064,
+          12672,
+          17024,
+          59520
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3829759955406189,
+          "V_ms": 0.38809600472450256
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "25": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          2372,
+          4670,
+          21451,
+          41120,
+          37907
+        ],
+        [
+          11648,
+          7168,
+          11264,
+          16896,
+          60544
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3840000033378601,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "26": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3850,
+          5186,
+          19602,
+          37358,
+          41524
+        ],
+        [
+          11904,
+          7936,
+          11008,
+          14080,
+          62592
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.38809600472450256,
+          "V_ms": 0.38707199692726135
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "27": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          4619,
+          4103,
+          18504,
+          39727,
+          40567
+        ],
+        [
+          12800,
+          9088,
+          8704,
+          11648,
+          65280
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3891200125217438,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "28": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          2478,
+          4969,
+          22031,
+          38639,
+          39403
+        ],
+        [
+          11264,
+          7424,
+          13056,
+          14080,
+          61696
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3911679983139038,
+          "V_ms": 0.3911679983139038
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "29": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          9251,
+          4547,
+          14055,
+          28765,
+          50902
+        ],
+        [
+          10112,
+          8064,
+          13696,
+          15488,
+          60160
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3850240111351013,
+          "V_ms": 0.3891200125217438
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "30": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          704,
+          5795,
+          21836,
+          43647,
+          35538
+        ],
+        [
+          10112,
+          9472,
+          10752,
+          17152,
+          60032
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3829759955406189,
+          "V_ms": 0.39423999190330505
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "31": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          3873,
+          6193,
+          18177,
+          37095,
+          42182
+        ],
+        [
+          9472,
+          9216,
+          14208,
+          13568,
+          61056
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3829759955406189,
+          "V_ms": 0.3911679983139038
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "32": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1362,
+          6751,
+          22230,
+          37359,
+          39818
+        ],
+        [
+          10368,
+          9728,
+          11648,
+          13568,
+          62208
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3829759955406189,
+          "V_ms": 0.3901439905166626
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "33": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          4574,
+          8331,
+          18053,
+          28125,
+          48437
+        ],
+        [
+          11264,
+          8448,
+          10624,
+          15872,
+          61312
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3840000033378601,
+          "V_ms": 0.3891200125217438
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "34": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          1992,
+          6925,
+          22601,
+          33575,
+          42427
+        ],
+        [
+          8960,
+          9216,
+          14592,
+          14848,
+          59904
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3901439905166626,
+          "V_ms": 0.38604798913002014
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    },
+    "35": {
+      "calls": 3,
+      "n": 36,
+      "hist": [
+        [
+          386,
+          3902,
+          24958,
+          44354,
+          33920
+        ],
+        [
+          7552,
+          10624,
+          14464,
+          16512,
+          58368
+        ]
+      ],
+      "payload_bits": [
+        322560,
+        322560
+      ],
+      "elements": [
+        107520,
+        107520
+      ],
+      "mean_bits": [
+        3.0,
+        3.0
+      ],
+      "encoded_elements_including_reencoding": [
+        36864,
+        36864
+      ],
+      "global_resident_bytes": 10144,
+      "local_capacity_bytes": 1048588,
+      "metadata_update_write_bytes": 1343488,
+      "decision_metadata_read_bytes": 12288,
+      "reconstruction_metadata_read_footprint_bytes": 27552,
+      "basis_operand_read_bytes": 0,
+      "selection_index_read_bytes": 3912,
+      "modeled_payload_plus_metadata_read_bits": 995136,
+      "total_cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM",
+      "selection_index_bytes": 655360,
+      "allocation_enqueue_seconds": 0.0,
+      "allocation_gpu_timing_samples": [
+        {
+          "call": 1,
+          "K_ms": 0.3840000033378601,
+          "V_ms": 0.392192006111145
+        }
+      ],
+      "representation": "uint8 codewords, logical high-bit prefixes; no physical bit-plane claim",
+      "allocation_enqueue_scope": "Controller is inside the whole-model CUDA Graph replay",
+      "work_capacity": 128
+    }
+  },
+  "aggregate": {
+    "K_V_payload_bits": [
+      11612160,
+      11612160
+    ],
+    "K_V_elements": [
+      3870720,
+      3870720
+    ],
+    "K_V_mean_bits": [
+      3.0,
+      3.0
+    ],
+    "depth_element_counts": [
+      [
+        91115,
+        185981,
+        758529,
+        1431259,
+        1403836
+      ],
+      [
+        401280,
+        299648,
+        418432,
+        529792,
+        2221568
+      ]
+    ],
+    "active_global_resident_bytes": 365184,
+    "local_capacity_bytes": 37749168,
+    "metadata_update_write_bytes": 48365568,
+    "decision_metadata_read_bytes": 442368,
+    "modeled_payload_plus_metadata_read_bits": 35824896,
+    "cost_scope": "Payload + compulsory shared decoder-parameter footprint + decision metadata + active uint8 depth indices + per-transform basis operands; global residence and writes reported separately; not physical DRAM"
+  },
+  "diagnostics": [
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 22.64925193786621,
+          "V_mse": 0.0013804013142362237,
+          "score_rmse": 7.805054664611816,
+          "softmax_mean_l1": 1.5154547691345215,
+          "attention_output_rmse": 0.03736535832285881
+        },
+        {
+          "depth": 1,
+          "K_mse": 7.94774055480957,
+          "V_mse": 0.0007207632879726589,
+          "score_rmse": 5.193180561065674,
+          "softmax_mean_l1": 0.6330745220184326,
+          "attention_output_rmse": 0.031645044684410095
+        },
+        {
+          "depth": 2,
+          "K_mse": 2.529311180114746,
+          "V_mse": 0.0003166506066918373,
+          "score_rmse": 2.5407559871673584,
+          "softmax_mean_l1": 0.5600658655166626,
+          "attention_output_rmse": 0.027681943029165268
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.8735630512237549,
+          "V_mse": 0.00015096328570507467,
+          "score_rmse": 1.5842061042785645,
+          "softmax_mean_l1": 0.4100644588470459,
+          "attention_output_rmse": 0.021235497668385506
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.3202107846736908,
+          "V_mse": 4.6049470256548375e-05,
+          "score_rmse": 0.6818352341651917,
+          "softmax_mean_l1": 0.2088271677494049,
+          "attention_output_rmse": 0.011514969170093536
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 2.641733407974243,
+          "V_mse": 0.0003173940349370241,
+          "score_rmse": 0.6902282238006592,
+          "softmax_mean_l1": 0.21075017750263214,
+          "attention_output_rmse": 0.011408633552491665,
+          "fused_vs_explicit_max_abs": 1.4901161193847656e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 0
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.2901158332824707,
+          "V_mse": 0.002653329400345683,
+          "score_rmse": 3.3533709049224854,
+          "softmax_mean_l1": 1.3682087659835815,
+          "attention_output_rmse": 0.03882474824786186
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.069263219833374,
+          "V_mse": 0.001321461983025074,
+          "score_rmse": 1.6310158967971802,
+          "softmax_mean_l1": 0.9258385896682739,
+          "attention_output_rmse": 0.03345179185271263
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.3865402340888977,
+          "V_mse": 0.0004653549403883517,
+          "score_rmse": 0.9209823608398438,
+          "softmax_mean_l1": 0.5072163939476013,
+          "attention_output_rmse": 0.020421402528882027
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.11931095272302628,
+          "V_mse": 0.00017163989832624793,
+          "score_rmse": 0.5035256743431091,
+          "softmax_mean_l1": 0.2784573435783386,
+          "attention_output_rmse": 0.013480558060109615
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.035624805837869644,
+          "V_mse": 5.9652717027347535e-05,
+          "score_rmse": 0.26841631531715393,
+          "softmax_mean_l1": 0.1347373127937317,
+          "attention_output_rmse": 0.007799898739904165
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.1447117030620575,
+          "V_mse": 0.00048409748706035316,
+          "score_rmse": 0.36083972454071045,
+          "softmax_mean_l1": 0.20484596490859985,
+          "attention_output_rmse": 0.00857290904968977,
+          "fused_vs_explicit_max_abs": 3.7997961044311523e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 1
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 1.882665753364563,
+          "V_mse": 0.005169976502656937,
+          "score_rmse": 2.814446449279785,
+          "softmax_mean_l1": 1.2800414562225342,
+          "attention_output_rmse": 0.034918174147605896
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.2428719997406006,
+          "V_mse": 0.0026065194979310036,
+          "score_rmse": 1.8214040994644165,
+          "softmax_mean_l1": 1.1589614152908325,
+          "attention_output_rmse": 0.030186129733920097
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.4188891053199768,
+          "V_mse": 0.0009726144489832222,
+          "score_rmse": 1.0190958976745605,
+          "softmax_mean_l1": 0.7123037576675415,
+          "attention_output_rmse": 0.01942526362836361
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.14476479589939117,
+          "V_mse": 0.00030253164004534483,
+          "score_rmse": 0.5905625820159912,
+          "softmax_mean_l1": 0.4070318639278412,
+          "attention_output_rmse": 0.01196869183331728
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.04946179315447807,
+          "V_mse": 0.00010400948667665944,
+          "score_rmse": 0.3067651689052582,
+          "softmax_mean_l1": 0.20884327590465546,
+          "attention_output_rmse": 0.006568260490894318
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.36919668316841125,
+          "V_mse": 0.0008799541392363608,
+          "score_rmse": 0.3657633662223816,
+          "softmax_mean_l1": 0.2364748865365982,
+          "attention_output_rmse": 0.007075726054608822,
+          "fused_vs_explicit_max_abs": 1.1734664440155029e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 2
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.0722906589508057,
+          "V_mse": 0.008743220940232277,
+          "score_rmse": 3.879481315612793,
+          "softmax_mean_l1": 1.4393045902252197,
+          "attention_output_rmse": 0.05295486003160477
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.7202239036560059,
+          "V_mse": 0.004923750180751085,
+          "score_rmse": 2.5087878704071045,
+          "softmax_mean_l1": 1.1255476474761963,
+          "attention_output_rmse": 0.045515742152929306
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.42714738845825195,
+          "V_mse": 0.0018828116590157151,
+          "score_rmse": 1.3044780492782593,
+          "softmax_mean_l1": 0.8065882921218872,
+          "attention_output_rmse": 0.02923198975622654
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.1453302502632141,
+          "V_mse": 0.0008047324372455478,
+          "score_rmse": 0.7503814697265625,
+          "softmax_mean_l1": 0.5449799299240112,
+          "attention_output_rmse": 0.020324768498539925
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.04989525303244591,
+          "V_mse": 0.0002765816170722246,
+          "score_rmse": 0.4337436258792877,
+          "softmax_mean_l1": 0.3179706335067749,
+          "attention_output_rmse": 0.011013020761311054
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.15457330644130707,
+          "V_mse": 0.002494080923497677,
+          "score_rmse": 0.4833284318447113,
+          "softmax_mean_l1": 0.3409331738948822,
+          "attention_output_rmse": 0.011513946577906609,
+          "fused_vs_explicit_max_abs": 2.682209014892578e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 3
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.5381884574890137,
+          "V_mse": 0.014583008363842964,
+          "score_rmse": 6.766693592071533,
+          "softmax_mean_l1": 1.4485822916030884,
+          "attention_output_rmse": 0.04847504943609238
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.9521794319152832,
+          "V_mse": 0.009202889166772366,
+          "score_rmse": 2.3689842224121094,
+          "softmax_mean_l1": 0.9679865837097168,
+          "attention_output_rmse": 0.040539342910051346
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7996799945831299,
+          "V_mse": 0.003400282934308052,
+          "score_rmse": 1.2462929487228394,
+          "softmax_mean_l1": 0.6581809520721436,
+          "attention_output_rmse": 0.024899382144212723
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.3047724962234497,
+          "V_mse": 0.0014685930218547583,
+          "score_rmse": 0.8075180053710938,
+          "softmax_mean_l1": 0.40989553928375244,
+          "attention_output_rmse": 0.013977248221635818
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.0759999006986618,
+          "V_mse": 0.0007406403892673552,
+          "score_rmse": 0.4121370315551758,
+          "softmax_mean_l1": 0.2546035349369049,
+          "attention_output_rmse": 0.009713527746498585
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.5593826174736023,
+          "V_mse": 0.003989020828157663,
+          "score_rmse": 0.4593925178050995,
+          "softmax_mean_l1": 0.2761765718460083,
+          "attention_output_rmse": 0.009415320120751858,
+          "fused_vs_explicit_max_abs": 1.4156103134155273e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 4
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 9.388070106506348,
+          "V_mse": 0.01772599294781685,
+          "score_rmse": 4.694391250610352,
+          "softmax_mean_l1": 1.485913872718811,
+          "attention_output_rmse": 0.07222301512956619
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.339864253997803,
+          "V_mse": 0.010174965485930443,
+          "score_rmse": 2.6994917392730713,
+          "softmax_mean_l1": 0.8902463912963867,
+          "attention_output_rmse": 0.055164940655231476
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.8095532655715942,
+          "V_mse": 0.004170394968241453,
+          "score_rmse": 1.158792495727539,
+          "softmax_mean_l1": 0.7110230922698975,
+          "attention_output_rmse": 0.03695516288280487
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.7219130396842957,
+          "V_mse": 0.0014949677279219031,
+          "score_rmse": 0.6901832818984985,
+          "softmax_mean_l1": 0.3645993769168854,
+          "attention_output_rmse": 0.022587601095438004
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.22592249512672424,
+          "V_mse": 0.0007206193986348808,
+          "score_rmse": 0.40693044662475586,
+          "softmax_mean_l1": 0.20092634856700897,
+          "attention_output_rmse": 0.014750792644917965
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 1.3005694150924683,
+          "V_mse": 0.00484790513291955,
+          "score_rmse": 0.47886374592781067,
+          "softmax_mean_l1": 0.26117026805877686,
+          "attention_output_rmse": 0.017320731654763222,
+          "fused_vs_explicit_max_abs": 3.5762786865234375e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 5
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.4205565452575684,
+          "V_mse": 0.030406661331653595,
+          "score_rmse": 3.2868072986602783,
+          "softmax_mean_l1": 1.4133414030075073,
+          "attention_output_rmse": 0.08898773044347763
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.69773530960083,
+          "V_mse": 0.019117947667837143,
+          "score_rmse": 1.7592151165008545,
+          "softmax_mean_l1": 0.9559899568557739,
+          "attention_output_rmse": 0.07887774705886841
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.56536865234375,
+          "V_mse": 0.007295873947441578,
+          "score_rmse": 1.130365014076233,
+          "softmax_mean_l1": 0.6842463612556458,
+          "attention_output_rmse": 0.05885860696434975
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.24201272428035736,
+          "V_mse": 0.002736163092777133,
+          "score_rmse": 0.620222806930542,
+          "softmax_mean_l1": 0.38198554515838623,
+          "attention_output_rmse": 0.03470584750175476
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.0697675570845604,
+          "V_mse": 0.0008492334163747728,
+          "score_rmse": 0.3765600621700287,
+          "softmax_mean_l1": 0.2186189591884613,
+          "attention_output_rmse": 0.017654478549957275
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.42720460891723633,
+          "V_mse": 0.006752711720764637,
+          "score_rmse": 0.42830127477645874,
+          "softmax_mean_l1": 0.25723573565483093,
+          "attention_output_rmse": 0.02047255076467991,
+          "fused_vs_explicit_max_abs": 3.5762786865234375e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 6
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.6112043857574463,
+          "V_mse": 0.06650040298700333,
+          "score_rmse": 3.807274580001831,
+          "softmax_mean_l1": 1.7095892429351807,
+          "attention_output_rmse": 0.11372722685337067
+        },
+        {
+          "depth": 1,
+          "K_mse": 37.08610916137695,
+          "V_mse": 0.048808153718709946,
+          "score_rmse": 10.404324531555176,
+          "softmax_mean_l1": 1.7580325603485107,
+          "attention_output_rmse": 0.1102856695652008
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7433419227600098,
+          "V_mse": 0.025626733899116516,
+          "score_rmse": 1.3778749704360962,
+          "softmax_mean_l1": 0.3193720877170563,
+          "attention_output_rmse": 0.06723833084106445
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.3223780393600464,
+          "V_mse": 0.015376240015029907,
+          "score_rmse": 0.942150890827179,
+          "softmax_mean_l1": 0.18277586996555328,
+          "attention_output_rmse": 0.04456358402967453
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.12512817978858948,
+          "V_mse": 0.010346582159399986,
+          "score_rmse": 0.5790539383888245,
+          "softmax_mean_l1": 0.14779187738895416,
+          "attention_output_rmse": 0.033749621361494064
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.9307974576950073,
+          "V_mse": 0.023685865104198456,
+          "score_rmse": 0.7042919993400574,
+          "softmax_mean_l1": 0.17361901700496674,
+          "attention_output_rmse": 0.034816924482584,
+          "fused_vs_explicit_max_abs": 4.6193599700927734e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 7
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.0790977478027344,
+          "V_mse": 0.1041586697101593,
+          "score_rmse": 3.687324047088623,
+          "softmax_mean_l1": 1.709653615951538,
+          "attention_output_rmse": 0.11871431767940521
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.645842552185059,
+          "V_mse": 0.07312469929456711,
+          "score_rmse": 3.227935314178467,
+          "softmax_mean_l1": 1.5600531101226807,
+          "attention_output_rmse": 0.11736319959163666
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.0929615497589111,
+          "V_mse": 0.03486037999391556,
+          "score_rmse": 1.581918478012085,
+          "softmax_mean_l1": 0.4303463399410248,
+          "attention_output_rmse": 0.06660189479589462
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.666003406047821,
+          "V_mse": 0.020541612058877945,
+          "score_rmse": 1.1487088203430176,
+          "softmax_mean_l1": 0.27432793378829956,
+          "attention_output_rmse": 0.054174549877643585
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.2306857407093048,
+          "V_mse": 0.011746430769562721,
+          "score_rmse": 0.814337432384491,
+          "softmax_mean_l1": 0.13302285969257355,
+          "attention_output_rmse": 0.02864275686442852
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.631095290184021,
+          "V_mse": 0.030289972200989723,
+          "score_rmse": 0.9111647605895996,
+          "softmax_mean_l1": 0.16492688655853271,
+          "attention_output_rmse": 0.03420301899313927,
+          "fused_vs_explicit_max_abs": 3.5762786865234375e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 8
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.6096608638763428,
+          "V_mse": 0.10596760362386703,
+          "score_rmse": 3.8049819469451904,
+          "softmax_mean_l1": 1.6867151260375977,
+          "attention_output_rmse": 0.15423578023910522
+        },
+        {
+          "depth": 1,
+          "K_mse": 7.5051469802856445,
+          "V_mse": 0.07777626067399979,
+          "score_rmse": 3.8586266040802,
+          "softmax_mean_l1": 1.6478685140609741,
+          "attention_output_rmse": 0.13975176215171814
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.9121716618537903,
+          "V_mse": 0.0386938713490963,
+          "score_rmse": 1.3848589658737183,
+          "softmax_mean_l1": 0.41718998551368713,
+          "attention_output_rmse": 0.1025792732834816
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.3579445481300354,
+          "V_mse": 0.0217337217181921,
+          "score_rmse": 0.8864867687225342,
+          "softmax_mean_l1": 0.25730112195014954,
+          "attention_output_rmse": 0.0699719488620758
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.15378893911838531,
+          "V_mse": 0.014752455987036228,
+          "score_rmse": 0.5771636962890625,
+          "softmax_mean_l1": 0.14158391952514648,
+          "attention_output_rmse": 0.052042800933122635
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.46164676547050476,
+          "V_mse": 0.03475135937333107,
+          "score_rmse": 0.6509885787963867,
+          "softmax_mean_l1": 0.1529693603515625,
+          "attention_output_rmse": 0.05279805511236191,
+          "fused_vs_explicit_max_abs": 9.834766387939453e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 9
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.7762088775634766,
+          "V_mse": 0.17997822165489197,
+          "score_rmse": 6.738337516784668,
+          "softmax_mean_l1": 1.6308515071868896,
+          "attention_output_rmse": 0.15519027411937714
+        },
+        {
+          "depth": 1,
+          "K_mse": 1.5591131448745728,
+          "V_mse": 0.13342992961406708,
+          "score_rmse": 2.3896594047546387,
+          "softmax_mean_l1": 1.4955732822418213,
+          "attention_output_rmse": 0.14141419529914856
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.0843144655227661,
+          "V_mse": 0.07643125206232071,
+          "score_rmse": 1.459045171737671,
+          "softmax_mean_l1": 0.37528377771377563,
+          "attention_output_rmse": 0.0841858759522438
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.49515852332115173,
+          "V_mse": 0.0430314764380455,
+          "score_rmse": 1.1123862266540527,
+          "softmax_mean_l1": 0.2186432182788849,
+          "attention_output_rmse": 0.04911012202501297
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.22050002217292786,
+          "V_mse": 0.025285743176937103,
+          "score_rmse": 0.7193476557731628,
+          "softmax_mean_l1": 0.18329426646232605,
+          "attention_output_rmse": 0.036760441958904266
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.48304104804992676,
+          "V_mse": 0.05484024062752724,
+          "score_rmse": 0.7620545625686646,
+          "softmax_mean_l1": 0.19560492038726807,
+          "attention_output_rmse": 0.039703983813524246,
+          "fused_vs_explicit_max_abs": 5.364418029785156e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 10
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.0864810943603516,
+          "V_mse": 0.09944755584001541,
+          "score_rmse": 3.510969638824463,
+          "softmax_mean_l1": 1.6424181461334229,
+          "attention_output_rmse": 0.14269903302192688
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.9266138076782227,
+          "V_mse": 0.07064244151115417,
+          "score_rmse": 3.152576208114624,
+          "softmax_mean_l1": 1.4087982177734375,
+          "attention_output_rmse": 0.12544938921928406
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.9677431583404541,
+          "V_mse": 0.03950641676783562,
+          "score_rmse": 1.3563110828399658,
+          "softmax_mean_l1": 0.41378289461135864,
+          "attention_output_rmse": 0.08386241644620895
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.49742820858955383,
+          "V_mse": 0.021956229582428932,
+          "score_rmse": 0.927683413028717,
+          "softmax_mean_l1": 0.1966666579246521,
+          "attention_output_rmse": 0.05830424651503563
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.18348929286003113,
+          "V_mse": 0.01125864777714014,
+          "score_rmse": 0.5774847269058228,
+          "softmax_mean_l1": 0.1559518724679947,
+          "attention_output_rmse": 0.04827665165066719
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.5415428280830383,
+          "V_mse": 0.02993769943714142,
+          "score_rmse": 0.6274042129516602,
+          "softmax_mean_l1": 0.15136921405792236,
+          "attention_output_rmse": 0.04602699726819992,
+          "fused_vs_explicit_max_abs": 1.6242265701293945e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 11
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.841092824935913,
+          "V_mse": 0.11833097040653229,
+          "score_rmse": 3.5338070392608643,
+          "softmax_mean_l1": 1.553961992263794,
+          "attention_output_rmse": 0.19139385223388672
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.2151198387146,
+          "V_mse": 0.0792444571852684,
+          "score_rmse": 3.6223220825195312,
+          "softmax_mean_l1": 1.4279735088348389,
+          "attention_output_rmse": 0.16020628809928894
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.1439934968948364,
+          "V_mse": 0.040789894759655,
+          "score_rmse": 1.5149949789047241,
+          "softmax_mean_l1": 0.6153486967086792,
+          "attention_output_rmse": 0.11465727537870407
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.4442715346813202,
+          "V_mse": 0.02317051962018013,
+          "score_rmse": 1.1161950826644897,
+          "softmax_mean_l1": 0.31490835547447205,
+          "attention_output_rmse": 0.07379630208015442
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.12574197351932526,
+          "V_mse": 0.013712179847061634,
+          "score_rmse": 0.7426619529724121,
+          "softmax_mean_l1": 0.2484312653541565,
+          "attention_output_rmse": 0.0471748486161232
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.4047293961048126,
+          "V_mse": 0.032336071133613586,
+          "score_rmse": 0.8139627575874329,
+          "softmax_mean_l1": 0.27965039014816284,
+          "attention_output_rmse": 0.048560772091150284,
+          "fused_vs_explicit_max_abs": 7.152557373046875e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 12
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.7505855560302734,
+          "V_mse": 0.17167949676513672,
+          "score_rmse": 5.599142074584961,
+          "softmax_mean_l1": 1.5747525691986084,
+          "attention_output_rmse": 0.2021632045507431
+        },
+        {
+          "depth": 1,
+          "K_mse": 14.151083946228027,
+          "V_mse": 0.11752840876579285,
+          "score_rmse": 8.933448791503906,
+          "softmax_mean_l1": 1.4644038677215576,
+          "attention_output_rmse": 0.17008528113365173
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.8306116461753845,
+          "V_mse": 0.06762276589870453,
+          "score_rmse": 2.029477119445801,
+          "softmax_mean_l1": 0.5500168204307556,
+          "attention_output_rmse": 0.11180631816387177
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.3536166846752167,
+          "V_mse": 0.0465029776096344,
+          "score_rmse": 1.1698229312896729,
+          "softmax_mean_l1": 0.3774127960205078,
+          "attention_output_rmse": 0.0791405662894249
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.150286003947258,
+          "V_mse": 0.03482484072446823,
+          "score_rmse": 0.7896164655685425,
+          "softmax_mean_l1": 0.21280339360237122,
+          "attention_output_rmse": 0.049593884497880936
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.40210673213005066,
+          "V_mse": 0.06573675572872162,
+          "score_rmse": 0.8300992846488953,
+          "softmax_mean_l1": 0.2390245795249939,
+          "attention_output_rmse": 0.05273856967687607,
+          "fused_vs_explicit_max_abs": 5.364418029785156e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 13
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.049201250076294,
+          "V_mse": 0.17967566847801208,
+          "score_rmse": 4.299278736114502,
+          "softmax_mean_l1": 1.4151726961135864,
+          "attention_output_rmse": 0.24274207651615143
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.3031086921691895,
+          "V_mse": 0.11465500295162201,
+          "score_rmse": 3.5100603103637695,
+          "softmax_mean_l1": 1.2050807476043701,
+          "attention_output_rmse": 0.2018948644399643
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.02784264087677,
+          "V_mse": 0.046901557594537735,
+          "score_rmse": 1.837151288986206,
+          "softmax_mean_l1": 0.7592252492904663,
+          "attention_output_rmse": 0.1535940021276474
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.5648571252822876,
+          "V_mse": 0.028884096071124077,
+          "score_rmse": 1.166374921798706,
+          "softmax_mean_l1": 0.531924843788147,
+          "attention_output_rmse": 0.11728400737047195
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.33220651745796204,
+          "V_mse": 0.01815081760287285,
+          "score_rmse": 1.026917815208435,
+          "softmax_mean_l1": 0.4141462445259094,
+          "attention_output_rmse": 0.10526671260595322
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.773328959941864,
+          "V_mse": 0.04845375567674637,
+          "score_rmse": 1.023099422454834,
+          "softmax_mean_l1": 0.45851337909698486,
+          "attention_output_rmse": 0.10712966322898865,
+          "fused_vs_explicit_max_abs": 1.1920928955078125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 14
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.0673160552978516,
+          "V_mse": 0.340485543012619,
+          "score_rmse": 7.495898246765137,
+          "softmax_mean_l1": 1.434730052947998,
+          "attention_output_rmse": 0.2713624835014343
+        },
+        {
+          "depth": 1,
+          "K_mse": 10.543741226196289,
+          "V_mse": 0.257142573595047,
+          "score_rmse": 5.3046345710754395,
+          "softmax_mean_l1": 1.3091201782226562,
+          "attention_output_rmse": 0.21356137096881866
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.8081380128860474,
+          "V_mse": 0.184625506401062,
+          "score_rmse": 2.0463805198669434,
+          "softmax_mean_l1": 0.6530178785324097,
+          "attention_output_rmse": 0.14291253685951233
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.36357516050338745,
+          "V_mse": 0.125967338681221,
+          "score_rmse": 1.2124083042144775,
+          "softmax_mean_l1": 0.5166889429092407,
+          "attention_output_rmse": 0.10467835515737534
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.141961932182312,
+          "V_mse": 0.08224751800298691,
+          "score_rmse": 0.6818817853927612,
+          "softmax_mean_l1": 0.27458512783050537,
+          "attention_output_rmse": 0.06558201462030411
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.3872355818748474,
+          "V_mse": 0.10743039846420288,
+          "score_rmse": 0.7310484647750854,
+          "softmax_mean_l1": 0.2963668704032898,
+          "attention_output_rmse": 0.06693914532661438,
+          "fused_vs_explicit_max_abs": 7.82310962677002e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 15
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.8854360580444336,
+          "V_mse": 0.5998292565345764,
+          "score_rmse": 5.300451278686523,
+          "softmax_mean_l1": 1.4563277959823608,
+          "attention_output_rmse": 0.221967414021492
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.166104793548584,
+          "V_mse": 0.5006924867630005,
+          "score_rmse": 2.9836771488189697,
+          "softmax_mean_l1": 1.4088605642318726,
+          "attention_output_rmse": 0.18741492927074432
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.9210118651390076,
+          "V_mse": 0.36018383502960205,
+          "score_rmse": 1.598091721534729,
+          "softmax_mean_l1": 0.6108447313308716,
+          "attention_output_rmse": 0.12413932383060455
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.29873740673065186,
+          "V_mse": 0.29474398493766785,
+          "score_rmse": 0.8894009590148926,
+          "softmax_mean_l1": 0.33435511589050293,
+          "attention_output_rmse": 0.0813550129532814
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.09176371991634369,
+          "V_mse": 0.23357804119586945,
+          "score_rmse": 0.5442642569541931,
+          "softmax_mean_l1": 0.2172817587852478,
+          "attention_output_rmse": 0.05441682040691376
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2710588574409485,
+          "V_mse": 0.3486173450946808,
+          "score_rmse": 0.59440016746521,
+          "softmax_mean_l1": 0.2336311936378479,
+          "attention_output_rmse": 0.05939021706581116,
+          "fused_vs_explicit_max_abs": 5.960464477539062e-07
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 16
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.2342748641967773,
+          "V_mse": 0.6800270080566406,
+          "score_rmse": 6.878385066986084,
+          "softmax_mean_l1": 1.4473092555999756,
+          "attention_output_rmse": 0.2678090035915375
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.061681270599365,
+          "V_mse": 0.5686954259872437,
+          "score_rmse": 4.293823719024658,
+          "softmax_mean_l1": 1.454512119293213,
+          "attention_output_rmse": 0.2151966243982315
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7009097337722778,
+          "V_mse": 0.4498461186885834,
+          "score_rmse": 1.8850990533828735,
+          "softmax_mean_l1": 0.8507987260818481,
+          "attention_output_rmse": 0.17779624462127686
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.2500074505805969,
+          "V_mse": 0.4063147306442261,
+          "score_rmse": 1.1234081983566284,
+          "softmax_mean_l1": 0.5302563309669495,
+          "attention_output_rmse": 0.11546362191438675
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.09560301899909973,
+          "V_mse": 0.37558263540267944,
+          "score_rmse": 0.7716651558876038,
+          "softmax_mean_l1": 0.3025907576084137,
+          "attention_output_rmse": 0.06882183998823166
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.1919451206922531,
+          "V_mse": 0.4271962642669678,
+          "score_rmse": 0.8034747838973999,
+          "softmax_mean_l1": 0.3159955143928528,
+          "attention_output_rmse": 0.06977494806051254,
+          "fused_vs_explicit_max_abs": 2.2649765014648438e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 17
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.0797526836395264,
+          "V_mse": 0.8209728002548218,
+          "score_rmse": 5.823600769042969,
+          "softmax_mean_l1": 1.3440172672271729,
+          "attention_output_rmse": 0.28642427921295166
+        },
+        {
+          "depth": 1,
+          "K_mse": 2.257432460784912,
+          "V_mse": 0.6654841303825378,
+          "score_rmse": 2.6231987476348877,
+          "softmax_mean_l1": 1.3152244091033936,
+          "attention_output_rmse": 0.2171480357646942
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7725158929824829,
+          "V_mse": 0.4862353503704071,
+          "score_rmse": 1.4886493682861328,
+          "softmax_mean_l1": 0.7089656591415405,
+          "attention_output_rmse": 0.14572294056415558
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.25033408403396606,
+          "V_mse": 0.3911762833595276,
+          "score_rmse": 0.8206803798675537,
+          "softmax_mean_l1": 0.3873583674430847,
+          "attention_output_rmse": 0.08340397477149963
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.07214108854532242,
+          "V_mse": 0.34056395292282104,
+          "score_rmse": 0.4703581929206848,
+          "softmax_mean_l1": 0.22733616828918457,
+          "attention_output_rmse": 0.058595672249794006
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.18290916085243225,
+          "V_mse": 0.49124786257743835,
+          "score_rmse": 0.5117849707603455,
+          "softmax_mean_l1": 0.2506004869937897,
+          "attention_output_rmse": 0.06554192304611206,
+          "fused_vs_explicit_max_abs": 1.430511474609375e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 18
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.1398580074310303,
+          "V_mse": 0.35080063343048096,
+          "score_rmse": 5.1963982582092285,
+          "softmax_mean_l1": 1.503648281097412,
+          "attention_output_rmse": 0.35644036531448364
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.419495582580566,
+          "V_mse": 0.19960878789424896,
+          "score_rmse": 3.9862163066864014,
+          "softmax_mean_l1": 1.4579987525939941,
+          "attention_output_rmse": 0.28986412286758423
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.8103773593902588,
+          "V_mse": 0.08432665467262268,
+          "score_rmse": 1.472344160079956,
+          "softmax_mean_l1": 0.4670877158641815,
+          "attention_output_rmse": 0.18494443595409393
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.2768334448337555,
+          "V_mse": 0.028471814468503,
+          "score_rmse": 0.9972822666168213,
+          "softmax_mean_l1": 0.4180654287338257,
+          "attention_output_rmse": 0.15758836269378662
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.07796783745288849,
+          "V_mse": 0.009278684854507446,
+          "score_rmse": 0.5040470957756042,
+          "softmax_mean_l1": 0.20914620161056519,
+          "attention_output_rmse": 0.08013393729925156
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.21696464717388153,
+          "V_mse": 0.06680341064929962,
+          "score_rmse": 0.5533515810966492,
+          "softmax_mean_l1": 0.24170377850532532,
+          "attention_output_rmse": 0.09425342828035355,
+          "fused_vs_explicit_max_abs": 1.5497207641601562e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 19
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.620950222015381,
+          "V_mse": 0.35175567865371704,
+          "score_rmse": 7.85062313079834,
+          "softmax_mean_l1": 1.5126330852508545,
+          "attention_output_rmse": 0.3673253059387207
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.8403265476226807,
+          "V_mse": 0.17457479238510132,
+          "score_rmse": 3.9057440757751465,
+          "softmax_mean_l1": 1.3084309101104736,
+          "attention_output_rmse": 0.3070923686027527
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7292547821998596,
+          "V_mse": 0.05426032468676567,
+          "score_rmse": 1.2961879968643188,
+          "softmax_mean_l1": 0.5076553225517273,
+          "attention_output_rmse": 0.16823115944862366
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.2398599237203598,
+          "V_mse": 0.018359340727329254,
+          "score_rmse": 0.8269714117050171,
+          "softmax_mean_l1": 0.3732565641403198,
+          "attention_output_rmse": 0.10767582803964615
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.07462354004383087,
+          "V_mse": 0.006117512937635183,
+          "score_rmse": 0.5260845422744751,
+          "softmax_mean_l1": 0.1914442926645279,
+          "attention_output_rmse": 0.06006152182817459
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.15186172723770142,
+          "V_mse": 0.06266970187425613,
+          "score_rmse": 0.5384328961372375,
+          "softmax_mean_l1": 0.2038271725177765,
+          "attention_output_rmse": 0.062168460339307785,
+          "fused_vs_explicit_max_abs": 1.2516975402832031e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 20
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.1758439540863037,
+          "V_mse": 0.42902523279190063,
+          "score_rmse": 6.869754791259766,
+          "softmax_mean_l1": 1.5073678493499756,
+          "attention_output_rmse": 0.44526922702789307
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.346562147140503,
+          "V_mse": 0.24125467240810394,
+          "score_rmse": 3.5268325805664062,
+          "softmax_mean_l1": 1.35142183303833,
+          "attention_output_rmse": 0.36831510066986084
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7209845781326294,
+          "V_mse": 0.10289417952299118,
+          "score_rmse": 1.729838252067566,
+          "softmax_mean_l1": 0.6787607669830322,
+          "attention_output_rmse": 0.2517569363117218
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.24799461662769318,
+          "V_mse": 0.04038676992058754,
+          "score_rmse": 1.022648572921753,
+          "softmax_mean_l1": 0.42797160148620605,
+          "attention_output_rmse": 0.15736299753189087
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.08677858859300613,
+          "V_mse": 0.011543208733201027,
+          "score_rmse": 0.7514209151268005,
+          "softmax_mean_l1": 0.26717978715896606,
+          "attention_output_rmse": 0.08394131809473038
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.1769019514322281,
+          "V_mse": 0.08929727971553802,
+          "score_rmse": 0.7621179819107056,
+          "softmax_mean_l1": 0.2748304009437561,
+          "attention_output_rmse": 0.08516893535852432,
+          "fused_vs_explicit_max_abs": 4.0531158447265625e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 21
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.2942824363708496,
+          "V_mse": 0.6098610162734985,
+          "score_rmse": 6.236739635467529,
+          "softmax_mean_l1": 1.6367685794830322,
+          "attention_output_rmse": 0.6836256980895996
+        },
+        {
+          "depth": 1,
+          "K_mse": 5.266178607940674,
+          "V_mse": 0.3934347927570343,
+          "score_rmse": 4.277406215667725,
+          "softmax_mean_l1": 1.1192736625671387,
+          "attention_output_rmse": 0.6029766798019409
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7830355167388916,
+          "V_mse": 0.1764228194952011,
+          "score_rmse": 1.9620532989501953,
+          "softmax_mean_l1": 0.7016381025314331,
+          "attention_output_rmse": 0.5194859504699707
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.3325336277484894,
+          "V_mse": 0.10298165678977966,
+          "score_rmse": 1.4329005479812622,
+          "softmax_mean_l1": 0.5431646704673767,
+          "attention_output_rmse": 0.44304582476615906
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.17173117399215698,
+          "V_mse": 0.07112030684947968,
+          "score_rmse": 1.0568774938583374,
+          "softmax_mean_l1": 0.38720279932022095,
+          "attention_output_rmse": 0.3774927854537964
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2864474952220917,
+          "V_mse": 0.16077490150928497,
+          "score_rmse": 1.0812005996704102,
+          "softmax_mean_l1": 0.40963825583457947,
+          "attention_output_rmse": 0.3800639808177948,
+          "fused_vs_explicit_max_abs": 1.9073486328125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 22
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.713806629180908,
+          "V_mse": 0.6237680912017822,
+          "score_rmse": 5.628724575042725,
+          "softmax_mean_l1": 1.6164209842681885,
+          "attention_output_rmse": 0.5725073218345642
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.1821084022521973,
+          "V_mse": 0.3955964148044586,
+          "score_rmse": 3.3302998542785645,
+          "softmax_mean_l1": 1.262524127960205,
+          "attention_output_rmse": 0.5016137361526489
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.9312479496002197,
+          "V_mse": 0.17300398647785187,
+          "score_rmse": 1.6105753183364868,
+          "softmax_mean_l1": 0.6694871783256531,
+          "attention_output_rmse": 0.4270528554916382
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.392563134431839,
+          "V_mse": 0.09652919322252274,
+          "score_rmse": 1.092311143875122,
+          "softmax_mean_l1": 0.4988422989845276,
+          "attention_output_rmse": 0.3610149025917053
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.1664789766073227,
+          "V_mse": 0.04268953949213028,
+          "score_rmse": 0.6263979077339172,
+          "softmax_mean_l1": 0.2833799123764038,
+          "attention_output_rmse": 0.21276304125785828
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2682119905948639,
+          "V_mse": 0.17022763192653656,
+          "score_rmse": 0.6703161597251892,
+          "softmax_mean_l1": 0.31737565994262695,
+          "attention_output_rmse": 0.229216530919075,
+          "fused_vs_explicit_max_abs": 2.3543834686279297e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 23
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.1955251693725586,
+          "V_mse": 1.1206454038619995,
+          "score_rmse": 5.689697742462158,
+          "softmax_mean_l1": 1.6548244953155518,
+          "attention_output_rmse": 0.46661660075187683
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.172196388244629,
+          "V_mse": 0.8150150179862976,
+          "score_rmse": 2.7503252029418945,
+          "softmax_mean_l1": 1.5227980613708496,
+          "attention_output_rmse": 0.4157038629055023
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7404865622520447,
+          "V_mse": 0.34530195593833923,
+          "score_rmse": 1.3695451021194458,
+          "softmax_mean_l1": 0.43830442428588867,
+          "attention_output_rmse": 0.32142317295074463
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.2399904578924179,
+          "V_mse": 0.19889071583747864,
+          "score_rmse": 0.7804403901100159,
+          "softmax_mean_l1": 0.31800377368927,
+          "attention_output_rmse": 0.2467619925737381
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.07589422911405563,
+          "V_mse": 0.11724837869405746,
+          "score_rmse": 0.4722287058830261,
+          "softmax_mean_l1": 0.17332465946674347,
+          "attention_output_rmse": 0.1828109472990036
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.14409025013446808,
+          "V_mse": 0.3462732136249542,
+          "score_rmse": 0.5022770166397095,
+          "softmax_mean_l1": 0.19569629430770874,
+          "attention_output_rmse": 0.1939035952091217,
+          "fused_vs_explicit_max_abs": 4.410743713378906e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 24
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.8277225494384766,
+          "V_mse": 0.9797206521034241,
+          "score_rmse": 4.492705345153809,
+          "softmax_mean_l1": 1.7554264068603516,
+          "attention_output_rmse": 0.5520653128623962
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.06609582901001,
+          "V_mse": 0.7177234888076782,
+          "score_rmse": 4.442412853240967,
+          "softmax_mean_l1": 1.4262570142745972,
+          "attention_output_rmse": 0.4914720058441162
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7816182971000671,
+          "V_mse": 0.34895065426826477,
+          "score_rmse": 1.7289503812789917,
+          "softmax_mean_l1": 0.532548189163208,
+          "attention_output_rmse": 0.46355849504470825
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.30149775743484497,
+          "V_mse": 0.197922483086586,
+          "score_rmse": 1.0696042776107788,
+          "softmax_mean_l1": 0.32651829719543457,
+          "attention_output_rmse": 0.2713092565536499
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.13866685330867767,
+          "V_mse": 0.12351137399673462,
+          "score_rmse": 0.765119194984436,
+          "softmax_mean_l1": 0.1690179705619812,
+          "attention_output_rmse": 0.15660546720027924
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2863985002040863,
+          "V_mse": 0.2561306357383728,
+          "score_rmse": 0.826128363609314,
+          "softmax_mean_l1": 0.17090946435928345,
+          "attention_output_rmse": 0.16784889996051788,
+          "fused_vs_explicit_max_abs": 2.6226043701171875e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 25
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.613769054412842,
+          "V_mse": 1.398289442062378,
+          "score_rmse": 5.382579326629639,
+          "softmax_mean_l1": 1.7350220680236816,
+          "attention_output_rmse": 0.46376582980155945
+        },
+        {
+          "depth": 1,
+          "K_mse": 2.4862990379333496,
+          "V_mse": 1.1013143062591553,
+          "score_rmse": 3.38430118560791,
+          "softmax_mean_l1": 1.599199652671814,
+          "attention_output_rmse": 0.42792558670043945
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.6510857939720154,
+          "V_mse": 0.4494406282901764,
+          "score_rmse": 1.4189332723617554,
+          "softmax_mean_l1": 0.3393131494522095,
+          "attention_output_rmse": 0.33409085869789124
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.21102403104305267,
+          "V_mse": 0.25587520003318787,
+          "score_rmse": 0.7980341911315918,
+          "softmax_mean_l1": 0.2758595049381256,
+          "attention_output_rmse": 0.2550601065158844
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.08038126677274704,
+          "V_mse": 0.1573975533246994,
+          "score_rmse": 0.5173119902610779,
+          "softmax_mean_l1": 0.2175576090812683,
+          "attention_output_rmse": 0.22003808617591858
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.17468014359474182,
+          "V_mse": 0.3997294008731842,
+          "score_rmse": 0.547164797782898,
+          "softmax_mean_l1": 0.22694218158721924,
+          "attention_output_rmse": 0.21695338189601898,
+          "fused_vs_explicit_max_abs": 2.86102294921875e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 26
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.4506592750549316,
+          "V_mse": 1.7122952938079834,
+          "score_rmse": 4.521335601806641,
+          "softmax_mean_l1": 1.761012077331543,
+          "attention_output_rmse": 0.6301195621490479
+        },
+        {
+          "depth": 1,
+          "K_mse": 5.636578559875488,
+          "V_mse": 1.3029005527496338,
+          "score_rmse": 4.055388927459717,
+          "softmax_mean_l1": 1.4326293468475342,
+          "attention_output_rmse": 0.5607920289039612
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.710720419883728,
+          "V_mse": 0.6868385076522827,
+          "score_rmse": 1.800460934638977,
+          "softmax_mean_l1": 0.39121779799461365,
+          "attention_output_rmse": 0.4747978150844574
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.31398269534111023,
+          "V_mse": 0.45570045709609985,
+          "score_rmse": 1.1315516233444214,
+          "softmax_mean_l1": 0.34587448835372925,
+          "attention_output_rmse": 0.44810202717781067
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.13617858290672302,
+          "V_mse": 0.3324630856513977,
+          "score_rmse": 0.694608211517334,
+          "softmax_mean_l1": 0.21364450454711914,
+          "attention_output_rmse": 0.3304976224899292
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.29182350635528564,
+          "V_mse": 0.581131637096405,
+          "score_rmse": 0.7516331672668457,
+          "softmax_mean_l1": 0.22302831709384918,
+          "attention_output_rmse": 0.3329116106033325,
+          "fused_vs_explicit_max_abs": 1.9073486328125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 27
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.588700294494629,
+          "V_mse": 2.0029821395874023,
+          "score_rmse": 5.277850151062012,
+          "softmax_mean_l1": 1.7216601371765137,
+          "attention_output_rmse": 0.8340047597885132
+        },
+        {
+          "depth": 1,
+          "K_mse": 2.5225813388824463,
+          "V_mse": 1.444510817527771,
+          "score_rmse": 3.5670132637023926,
+          "softmax_mean_l1": 1.1775842905044556,
+          "attention_output_rmse": 0.7201008796691895
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.745843768119812,
+          "V_mse": 0.5571979880332947,
+          "score_rmse": 1.5639150142669678,
+          "softmax_mean_l1": 0.6155882477760315,
+          "attention_output_rmse": 0.644001841545105
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.31677132844924927,
+          "V_mse": 0.25602149963378906,
+          "score_rmse": 1.2035274505615234,
+          "softmax_mean_l1": 0.41120898723602295,
+          "attention_output_rmse": 0.37661153078079224
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.10150434076786041,
+          "V_mse": 0.11610554903745651,
+          "score_rmse": 0.8575599789619446,
+          "softmax_mean_l1": 0.1933038830757141,
+          "attention_output_rmse": 0.2534068524837494
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2672949731349945,
+          "V_mse": 0.4581031799316406,
+          "score_rmse": 0.8941732048988342,
+          "softmax_mean_l1": 0.23049074411392212,
+          "attention_output_rmse": 0.26444587111473083,
+          "fused_vs_explicit_max_abs": 3.337860107421875e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 28
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.940886974334717,
+          "V_mse": 4.306994915008545,
+          "score_rmse": 5.681507110595703,
+          "softmax_mean_l1": 1.8110578060150146,
+          "attention_output_rmse": 0.6002405285835266
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.280048847198486,
+          "V_mse": 3.5591988563537598,
+          "score_rmse": 3.603412389755249,
+          "softmax_mean_l1": 1.702235221862793,
+          "attention_output_rmse": 0.5719942450523376
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.7971082329750061,
+          "V_mse": 1.8872642517089844,
+          "score_rmse": 1.793619155883789,
+          "softmax_mean_l1": 0.3555172085762024,
+          "attention_output_rmse": 0.5623999238014221
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.2897491455078125,
+          "V_mse": 1.3103861808776855,
+          "score_rmse": 0.9345088005065918,
+          "softmax_mean_l1": 0.1432000994682312,
+          "attention_output_rmse": 0.20365722477436066
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.1274038851261139,
+          "V_mse": 1.0676897764205933,
+          "score_rmse": 0.6160426735877991,
+          "softmax_mean_l1": 0.10656581819057465,
+          "attention_output_rmse": 0.18404518067836761
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.1973298043012619,
+          "V_mse": 1.7413358688354492,
+          "score_rmse": 0.6466975212097168,
+          "softmax_mean_l1": 0.11103169620037079,
+          "attention_output_rmse": 0.19135597348213196,
+          "fused_vs_explicit_max_abs": 8.106231689453125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 29
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.6571149826049805,
+          "V_mse": 5.155070781707764,
+          "score_rmse": 5.5318803787231445,
+          "softmax_mean_l1": 1.8208000659942627,
+          "attention_output_rmse": 1.1337096691131592
+        },
+        {
+          "depth": 1,
+          "K_mse": 2.1946427822113037,
+          "V_mse": 3.962751626968384,
+          "score_rmse": 3.448167562484741,
+          "softmax_mean_l1": 1.6043407917022705,
+          "attention_output_rmse": 1.0596849918365479
+        },
+        {
+          "depth": 2,
+          "K_mse": 1.06839919090271,
+          "V_mse": 2.489119529724121,
+          "score_rmse": 2.204990863800049,
+          "softmax_mean_l1": 0.5343010425567627,
+          "attention_output_rmse": 0.9287744760513306
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.42460963129997253,
+          "V_mse": 1.6962175369262695,
+          "score_rmse": 1.2816534042358398,
+          "softmax_mean_l1": 0.3946067690849304,
+          "attention_output_rmse": 0.8782397508621216
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.2682608664035797,
+          "V_mse": 1.282810926437378,
+          "score_rmse": 0.973380446434021,
+          "softmax_mean_l1": 0.2658085227012634,
+          "attention_output_rmse": 0.7847977876663208
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.6907196640968323,
+          "V_mse": 2.139153003692627,
+          "score_rmse": 1.0123976469039917,
+          "softmax_mean_l1": 0.3066125512123108,
+          "attention_output_rmse": 0.8065788745880127,
+          "fused_vs_explicit_max_abs": 3.5762786865234375e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 30
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.7693090438842773,
+          "V_mse": 7.3173933029174805,
+          "score_rmse": 5.369575500488281,
+          "softmax_mean_l1": 1.7958950996398926,
+          "attention_output_rmse": 1.1879853010177612
+        },
+        {
+          "depth": 1,
+          "K_mse": 4.336703300476074,
+          "V_mse": 5.74419641494751,
+          "score_rmse": 3.5616657733917236,
+          "softmax_mean_l1": 1.532059907913208,
+          "attention_output_rmse": 1.0978245735168457
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.8763675689697266,
+          "V_mse": 2.9410219192504883,
+          "score_rmse": 1.8517338037490845,
+          "softmax_mean_l1": 0.7629983425140381,
+          "attention_output_rmse": 1.0175225734710693
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.30852439999580383,
+          "V_mse": 1.6746861934661865,
+          "score_rmse": 1.0569236278533936,
+          "softmax_mean_l1": 0.40453866124153137,
+          "attention_output_rmse": 0.814474880695343
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.11536695808172226,
+          "V_mse": 0.8933034539222717,
+          "score_rmse": 0.5692111253738403,
+          "softmax_mean_l1": 0.1916467547416687,
+          "attention_output_rmse": 0.4274258613586426
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.2624860107898712,
+          "V_mse": 2.3266422748565674,
+          "score_rmse": 0.6357393860816956,
+          "softmax_mean_l1": 0.19795174896717072,
+          "attention_output_rmse": 0.42591574788093567,
+          "fused_vs_explicit_max_abs": 7.62939453125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 31
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.4476282596588135,
+          "V_mse": 11.40739631652832,
+          "score_rmse": 4.8390374183654785,
+          "softmax_mean_l1": 1.7859020233154297,
+          "attention_output_rmse": 1.7932679653167725
+        },
+        {
+          "depth": 1,
+          "K_mse": 6.967747211456299,
+          "V_mse": 8.795806884765625,
+          "score_rmse": 4.36718225479126,
+          "softmax_mean_l1": 1.6402840614318848,
+          "attention_output_rmse": 1.6555911302566528
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.8512473702430725,
+          "V_mse": 5.970682144165039,
+          "score_rmse": 1.8981539011001587,
+          "softmax_mean_l1": 0.43862640857696533,
+          "attention_output_rmse": 1.4145513772964478
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.31906619668006897,
+          "V_mse": 3.5894978046417236,
+          "score_rmse": 1.0464372634887695,
+          "softmax_mean_l1": 0.2316112518310547,
+          "attention_output_rmse": 1.1309397220611572
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.16885845363140106,
+          "V_mse": 2.581277847290039,
+          "score_rmse": 0.7203906774520874,
+          "softmax_mean_l1": 0.14827236533164978,
+          "attention_output_rmse": 0.9836025834083557
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.329254686832428,
+          "V_mse": 4.817863941192627,
+          "score_rmse": 0.7782652378082275,
+          "softmax_mean_l1": 0.17350414395332336,
+          "attention_output_rmse": 1.0043026208877563,
+          "fused_vs_explicit_max_abs": 4.291534423828125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 32
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.903688430786133,
+          "V_mse": 25.517112731933594,
+          "score_rmse": 6.047961235046387,
+          "softmax_mean_l1": 1.7791180610656738,
+          "attention_output_rmse": 1.1371314525604248
+        },
+        {
+          "depth": 1,
+          "K_mse": 6.174083709716797,
+          "V_mse": 20.668432235717773,
+          "score_rmse": 4.742954730987549,
+          "softmax_mean_l1": 1.6722434759140015,
+          "attention_output_rmse": 1.069471001625061
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.6950317025184631,
+          "V_mse": 12.946343421936035,
+          "score_rmse": 1.4014008045196533,
+          "softmax_mean_l1": 0.489709734916687,
+          "attention_output_rmse": 0.7218461036682129
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.21959280967712402,
+          "V_mse": 6.569019794464111,
+          "score_rmse": 0.7434102296829224,
+          "softmax_mean_l1": 0.1761382818222046,
+          "attention_output_rmse": 0.577175498008728
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.06490711867809296,
+          "V_mse": 3.311171054840088,
+          "score_rmse": 0.44737669825553894,
+          "softmax_mean_l1": 0.12641747295856476,
+          "attention_output_rmse": 0.5660921335220337
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.1714361160993576,
+          "V_mse": 8.787544250488281,
+          "score_rmse": 0.46897733211517334,
+          "softmax_mean_l1": 0.1234905868768692,
+          "attention_output_rmse": 0.5394607782363892,
+          "fused_vs_explicit_max_abs": 9.059906005859375e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 33
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 2.86535382270813,
+          "V_mse": 22.939302444458008,
+          "score_rmse": 4.980679512023926,
+          "softmax_mean_l1": 1.7532711029052734,
+          "attention_output_rmse": 2.553830146789551
+        },
+        {
+          "depth": 1,
+          "K_mse": 3.1606345176696777,
+          "V_mse": 17.108186721801758,
+          "score_rmse": 3.307084798812866,
+          "softmax_mean_l1": 1.5463125705718994,
+          "attention_output_rmse": 2.312922239303589
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.9483361840248108,
+          "V_mse": 8.49911880493164,
+          "score_rmse": 1.6639429330825806,
+          "softmax_mean_l1": 0.5939686298370361,
+          "attention_output_rmse": 1.9315603971481323
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.399105042219162,
+          "V_mse": 5.088823318481445,
+          "score_rmse": 1.1178933382034302,
+          "softmax_mean_l1": 0.37796550989151,
+          "attention_output_rmse": 1.3687107563018799
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.14964479207992554,
+          "V_mse": 3.9148621559143066,
+          "score_rmse": 0.6685176491737366,
+          "softmax_mean_l1": 0.19308291375637054,
+          "attention_output_rmse": 1.116895318031311
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.38349080085754395,
+          "V_mse": 7.296720027923584,
+          "score_rmse": 0.6941272020339966,
+          "softmax_mean_l1": 0.19487158954143524,
+          "attention_output_rmse": 1.1476079225540161,
+          "fused_vs_explicit_max_abs": 8.106231689453125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 34
+    },
+    {
+      "n": 34,
+      "call": 1,
+      "rows": [
+        {
+          "depth": 0,
+          "K_mse": 3.582881450653076,
+          "V_mse": 13.902018547058105,
+          "score_rmse": 4.397050857543945,
+          "softmax_mean_l1": 1.7553433179855347,
+          "attention_output_rmse": 1.7154369354248047
+        },
+        {
+          "depth": 1,
+          "K_mse": 2.9879262447357178,
+          "V_mse": 10.094913482666016,
+          "score_rmse": 3.0261027812957764,
+          "softmax_mean_l1": 1.5592111349105835,
+          "attention_output_rmse": 1.4626662731170654
+        },
+        {
+          "depth": 2,
+          "K_mse": 0.935076892375946,
+          "V_mse": 5.233253002166748,
+          "score_rmse": 1.9144880771636963,
+          "softmax_mean_l1": 0.8214307427406311,
+          "attention_output_rmse": 1.3786451816558838
+        },
+        {
+          "depth": 3,
+          "K_mse": 0.45339658856391907,
+          "V_mse": 3.1424214839935303,
+          "score_rmse": 0.9662039279937744,
+          "softmax_mean_l1": 0.2177596390247345,
+          "attention_output_rmse": 0.8573315739631653
+        },
+        {
+          "depth": 4,
+          "K_mse": 0.2419222891330719,
+          "V_mse": 1.8861918449401855,
+          "score_rmse": 0.8047065138816833,
+          "softmax_mean_l1": 0.16794896125793457,
+          "attention_output_rmse": 0.749042272567749
+        },
+        {
+          "depth": "dynamic",
+          "K_mse": 0.6938449144363403,
+          "V_mse": 3.9759790897369385,
+          "score_rmse": 0.8546499013900757,
+          "softmax_mean_l1": 0.17523200809955597,
+          "attention_output_rmse": 0.7608524560928345,
+          "fused_vs_explicit_max_abs": 4.291534423828125e-06
+        }
+      ],
+      "scope": "Current compressed trajectory, same live Q and pre-quantization arrived KV; diagnostics never enter allocation",
+      "layer": 35
+    }
+  ],
+  "graph_capture_count": 1,
+  "graph_capture_seconds": 3.8408118239603937,
+  "execution_id": "b02a78d6627b4faabf6154cfd2168d76",
+  "prefill": "Matched native FP16 FlashAttention; compressed cache ready before decode",
+  "physical_traffic": {
+    "status": "not_measured",
+    "performance_claims": false
+  },
+  "elapsed_seconds": 0.8995287020225078,
+  "decode_elapsed_seconds": 0.5471298890188336
+}
